@@ -64,7 +64,7 @@ export default function ImageToPdfPage() {
     useState<string | null>(null);
 
   const [pdfFileName, setPdfFileName] =
-    useState("MakeUdoc-Assignment");
+    useState("MakeUdocs-Assignment");
     const [pdfQuality, setPdfQuality] =
   useState<PdfQuality>("high");
 
@@ -506,7 +506,7 @@ const sanitizeFileName = (
       const cleanName =
         sanitizeFileName(
           pdfFileName
-        ) || "MakeUdoc-Assignment";
+        ) || "MakeUdocs-Assignment";
 
       setPdfFileName(cleanName);
       if (
@@ -679,7 +679,7 @@ const sanitizeFileName = (
         {/* HEADER */}
         <div className="text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdoc
+            MakeUdocs
           </p>
 
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl">
@@ -982,7 +982,7 @@ const sanitizeFileName = (
                       event.target.value
                     )
                   }
-                  placeholder="MakeUdoc-Assignment"
+                  placeholder="MakeUdocs-Assignment"
                   maxLength={100}
                   className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-zinc-900 outline-none placeholder:text-zinc-400"
                 />

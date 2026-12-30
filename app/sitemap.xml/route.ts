@@ -1,16 +1,9 @@
+import { availableTools } from "../data/tools";
+
 const baseUrl = "https://makeudocs.com";
 
-// Keep the sitemap focused on important public pages and tool landing pages.
-const routes = [
-  "",
-  "/tools",
-  "/image-to-pdf",
-  "/word-to-pdf",
-  "/pdf-to-images",
-  "/compress-pdf",
-  "/merge-pdf",
-  "/passport-photo",
-];
+// Tool pages come from the registry, so new tools are listed automatically.
+const routes = ["", "/tools", ...availableTools.map((tool) => tool.href), "/about", "/contact"];
 
 export function GET() {
   const urls = routes
