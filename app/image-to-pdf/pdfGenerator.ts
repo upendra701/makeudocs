@@ -392,7 +392,7 @@ const processed =
 export async function downloadPdf(
   pdfBytes: Uint8Array,
   fileName =
-    "MakeUdoc.pdf"
+    "MakeUdocs.pdf"
 ) {
   const blob =
     new Blob(

@@ -201,7 +201,7 @@ export default function MergePdfPage() {
         {/* Header */}
         <div className="text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdoc
+            MakeUdocs
           </p>
 
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
@@ -437,8 +437,8 @@ export default function MergePdfPage() {
           </h3>
 
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-zinc-600">
-            MakeUdoc merges your files locally. Your PDFs do not
-            need to be uploaded to a MakeUdoc server.
+            MakeUdocs merges your files locally. Your PDFs do not
+            need to be uploaded to a MakeUdocs server.
           </p>
         </section>
       </div>

@@ -169,7 +169,7 @@ export default function CompressPdfPage() {
        * We progressively try the selected compression level and,
        * only when necessary, stronger levels.
        *
-       * This prevents MakeUdoc from returning a "compressed" PDF
+       * This prevents MakeUdocs from returning a "compressed" PDF
        * that is actually larger than the original.
        */
       const modes: CompressionMode[] =
@@ -304,7 +304,7 @@ export default function CompressPdfPage() {
         setProgress(100);
 
         setError(
-          "This PDF is already highly optimized. MakeUdoc could not reduce its size without producing a larger file."
+          "This PDF is already highly optimized. MakeUdocs could not reduce its size without producing a larger file."
         );
 
         console.log(
@@ -371,7 +371,7 @@ export default function CompressPdfPage() {
         {/* Header */}
         <div className="text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdoc
+            MakeUdocs
           </p>
 
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
@@ -515,7 +515,7 @@ export default function CompressPdfPage() {
               </h2>
 
               <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-500">
-                MakeUdoc only offers the result when it is actually smaller
+                MakeUdocs only offers the result when it is actually smaller
                 than the original PDF.
               </p>
 
@@ -574,8 +574,8 @@ export default function CompressPdfPage() {
           </h3>
 
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-zinc-600">
-            MakeUdoc processes the PDF locally. No upload to a
-            MakeUdoc server is required for this workflow.
+            MakeUdocs processes the PDF locally. No upload to a
+            MakeUdocs server is required for this workflow.
           </p>
         </section>
       </div>

@@ -26,5 +26,5 @@ export const getDefaultPdfFileName = (fileName: string) =>
 
 export const getPdfDownloadName = (value: string) => {
   const cleaned = sanitizePdfFileName(value);
-  return cleaned ? `${cleaned}.pdf` : "MakeUdoc-Document.pdf";
+  return cleaned ? `${cleaned}.pdf` : "MakeUdocs-Document.pdf";
 };

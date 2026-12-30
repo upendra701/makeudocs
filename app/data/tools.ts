@@ -17,7 +17,7 @@ export const tools: Tool[] = [
   { name: "Split PDF", description: "Split a PDF into separate files or selected page ranges.", href: "/split-pdf", category: "PDF Tools", status: "available" },
   { name: "Rotate PDF", description: "Rotate PDF pages and save a corrected document.", href: "/rotate-pdf", category: "PDF Tools", status: "available" },
   { name: "Passport Photo Maker", description: "Create passport-size photos for common document needs.", href: "/passport-photo", category: "Image Tools", status: "available" },
-  { name: "PDF to Word", description: "Convert PDF documents into editable Word files.", href: "/pdf-to-word", category: "Convert", status: "available" },
+  { name: "PDF to Word", description: "Turn PDF pages into a Word file that keeps the original look.", href: "/pdf-to-word", category: "Convert", status: "available" },
   { name: "PDF to Excel", description: "Extract useful PDF tables into Excel format.", href: "/pdf-to-excel", category: "Convert", status: "available" },
   { name: "JPG to PNG", description: "Convert JPG images to PNG format with optional background removal and manual erase/restore tools.", href: "/jpg-to-png", category: "Image Tools", status: "available" },
   { name: "PNG to JPG", description: "Convert PNG images to JPG with background color and quality controls.", href: "/png-to-jpg", category: "Image Tools", status: "available" },

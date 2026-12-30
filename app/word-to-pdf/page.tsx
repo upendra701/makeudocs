@@ -595,7 +595,7 @@ export default function WordToPdfPage() {
 
   const getPdfFileName = () => {
     const cleaned = sanitizePdfFileName(pdfFileName);
-    return cleaned ? `${cleaned}.pdf` : "MakeUdoc-Document.pdf";
+    return cleaned ? `${cleaned}.pdf` : "MakeUdocs-Document.pdf";
   };
 
   const downloadPdf = () => {
@@ -964,7 +964,7 @@ export default function WordToPdfPage() {
 
         {/* INFO */}
         <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-6 text-blue-800">
-          <strong>MakeUdoc:</strong> Your Word document is processed locally in the browser.
+          <strong>MakeUdocs:</strong> Your Word document is processed locally in the browser.
         </div>
 
         <WordToPdfSeoContent />

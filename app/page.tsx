@@ -29,6 +29,15 @@ const tools = [
   { icon: "🗜️", title: "Compress PDF", description: "Reduce PDF file size with high quality", href: "/compress-pdf", iconBg: "bg-emerald-100" },
   { icon: "📑", title: "Merge PDF", description: "Combine multiple PDFs into one", href: "/merge-pdf", iconBg: "bg-orange-100" },
   { icon: "🪪", title: "Passport Photo Maker", description: "Create passport size photos and compress", href: "/passport-photo", iconBg: "bg-pink-100" },
+  { icon: "✂️", title: "Split PDF", description: "Pick pages or ranges to extract", href: "/split-pdf", iconBg: "bg-amber-100" },
+  { icon: "🔄", title: "Rotate PDF", description: "Turn PDF pages the right way up", href: "/rotate-pdf", iconBg: "bg-teal-100" },
+  { icon: "📝", title: "PDF to Word", description: "Put PDF pages in a Word file", href: "/pdf-to-word", iconBg: "bg-sky-100" },
+  { icon: "📊", title: "PDF to Excel", description: "Extract PDF tables into Excel", href: "/pdf-to-excel", iconBg: "bg-emerald-100" },
+  { icon: "📽️", title: "PDF to PowerPoint", description: "Turn PDF pages into slides", href: "/pdf-to-ppt", iconBg: "bg-orange-100" },
+  { icon: "🎨", title: "JPG to PNG", description: "Convert and remove backgrounds", href: "/jpg-to-png", iconBg: "bg-purple-100" },
+  { icon: "🌄", title: "PNG to JPG", description: "Convert PNG images to JPG", href: "/png-to-jpg", iconBg: "bg-blue-100" },
+  { icon: "📉", title: "Image Compressor", description: "Reduce photo size for forms and email", href: "/compress-image", iconBg: "bg-teal-100" },
+  { icon: "🔍", title: "OCR", description: "Extract text from images", href: "/ocr", iconBg: "bg-amber-100" },
 ];
 
 export default function Home() {
@@ -63,7 +72,7 @@ export default function Home() {
                 <p className="mt-1 text-xs text-zinc-500">No sign up. No limits. No hidden charges.</p>
               </div>
             </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {tools.map((tool) => <ToolCard key={tool.href} {...tool} />)}
             </div>
           </div>

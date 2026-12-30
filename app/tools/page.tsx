@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { availableTools, comingSoonTools, tools, type ToolCategory } from "../data/tools";
+import { availableTools, comingSoonTools, type ToolCategory } from "../data/tools";
 
 export const metadata: Metadata = {
   title: "All Tools – Free PDF, Document & Image Tools",
@@ -22,7 +22,7 @@ const categoryDescriptions: Record<ToolCategory, string> = {
   "PDF Tools": "Organize, optimize and prepare your PDF documents.",
   Convert: "Move between documents, PDFs and image formats with ease.",
   "Image Tools": "Prepare images for documents, applications and everyday use.",
-  "AI Tools": "Smart document features we are building next.",
+  "AI Tools": "Read text from images today, with more document features on the way.",
   "Business Tools": "Simple document generators for everyday business work.",
 };
 
@@ -34,9 +34,9 @@ const categoryIcons: Record<ToolCategory, string> = {
   "Business Tools": "▤",
 };
 
-function ToolIcon({ category, large = false }: { category: ToolCategory; large?: boolean }) {
+function ToolIcon({ category }: { category: ToolCategory }) {
   return (
-    <span className={`tools-icon ${large ? "tools-icon-lg" : ""}`} aria-hidden="true">
+    <span className="tools-icon" aria-hidden="true">
       {categoryIcons[category]}
     </span>
   );
@@ -76,62 +76,53 @@ export default function ToolsPage() {
 
       <section className="px-6 py-12 sm:py-16">
         <div className="mx-auto max-w-6xl">
-          <div className="tools-section-heading">
-            <div>
-              <p className="tools-kicker">Ready to use</p>
-              <h2>Popular tools</h2>
-              <p>Jump straight into the tools that are available today.</p>
-            </div>
-            <span className="tools-count-pill">{availableTools.length} live tools</span>
-          </div>
-
-          <div className="tools-feature-grid">
-            {availableTools.map((tool, index) => (
-              <Link key={tool.href} href={tool.href} className={`tools-feature-card ${index === 0 ? "tools-feature-card-primary" : ""}`}>
-                <div className="flex items-start justify-between gap-4">
-                  <ToolIcon category={tool.category} large />
-                  <span className="tools-open-pill">Open tool <span>↗</span></span>
-                </div>
-                <div className="mt-8">
-                  <p className="tools-card-category">{tool.category}</p>
-                  <h3>{tool.name}</h3>
-                  <p className="tools-card-description">{tool.description}</p>
-                </div>
-                <div className="tools-card-footer"><span>Use it free</span><span>→</span></div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-16 space-y-14">
+          <div className="space-y-14">
             {categories.map((category) => {
-              const categoryTools = tools.filter((tool) => tool.category === category && tool.status !== "available");
-              if (!categoryTools.length) return null;
+              const id = category.toLowerCase().replaceAll(" ", "-");
+              const liveTools = availableTools.filter((tool) => tool.category === category);
+              const plannedTools = comingSoonTools.filter((tool) => tool.category === category);
+              if (!liveTools.length && !plannedTools.length) return null;
               return (
-                <section key={category} id={category.toLowerCase().replaceAll(" ", "-")} className="tools-category-section" aria-labelledby={`${category}-heading`}>
+                <section key={category} id={id} className="tools-category-section" aria-labelledby={`${id}-heading`}>
                   <div className="tools-section-heading">
                     <div className="flex items-start gap-3">
                       <ToolIcon category={category} />
                       <div>
-                        <p className="tools-kicker">Coming next</p>
-                        <h2 id={`${category}-heading`}>{category}</h2>
+                        <p className="tools-kicker">{liveTools.length ? "Ready to use" : "Coming next"}</p>
+                        <h2 id={`${id}-heading`}>{category}</h2>
                         <p>{categoryDescriptions[category]}</p>
                       </div>
                     </div>
-                    <span className="tools-count-pill">{categoryTools.length} planned</span>
+                    <span className="tools-count-pill">{liveTools.length ? `${liveTools.length} live` : `${plannedTools.length} planned`}</span>
                   </div>
 
-                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {categoryTools.map((tool) => (
-                      <div key={tool.href} className="tools-coming-card">
-                        <div className="flex items-start justify-between gap-3">
-                          <h3>{tool.name}</h3>
-                          <span className="tools-soon-badge">Soon</span>
+                  {liveTools.length > 0 && (
+                    <div className="tools-feature-grid">
+                      {liveTools.map((tool) => (
+                        <Link key={tool.href} href={tool.href} className="tools-feature-card">
+                          <div>
+                            <h3>{tool.name}</h3>
+                            <p className="tools-card-description">{tool.description}</p>
+                          </div>
+                          <div className="tools-card-footer"><span>Open tool</span><span aria-hidden="true">→</span></div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  {plannedTools.length > 0 && (
+                    <div className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-3 ${liveTools.length ? "mt-4" : ""}`}>
+                      {plannedTools.map((tool) => (
+                        <div key={tool.href} className="tools-coming-card">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3>{tool.name}</h3>
+                            <span className="tools-soon-badge">Soon</span>
+                          </div>
+                          <p>{tool.description}</p>
                         </div>
-                        <p>{tool.description}</p>
-                        <div className="tools-coming-footer"><span>In the MakeUdocs roadmap</span><span>✦</span></div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </section>
               );
             })}

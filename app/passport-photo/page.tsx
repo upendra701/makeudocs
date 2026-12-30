@@ -644,7 +644,7 @@ export default function PassportPhotoPage() {
         {/* Header */}
         <div className="text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdoc
+            MakeUdocs
           </p>
 
           <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
@@ -1012,7 +1012,7 @@ export default function PassportPhotoPage() {
           </h3>
 
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-zinc-600">
-            MakeUdoc processes your photo locally on your
+            MakeUdocs processes your photo locally on your
             device. Your image does not need to be uploaded to
             a server.
           </p>
