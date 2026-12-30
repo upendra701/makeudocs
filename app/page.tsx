@@ -31,7 +31,7 @@ const tools = [
   { icon: "🪪", title: "Passport Photo Maker", description: "Create passport size photos and compress", href: "/passport-photo", iconBg: "bg-pink-100" },
   { icon: "✂️", title: "Split PDF", description: "Pick pages or ranges to extract", href: "/split-pdf", iconBg: "bg-amber-100" },
   { icon: "🔄", title: "Rotate PDF", description: "Turn PDF pages the right way up", href: "/rotate-pdf", iconBg: "bg-teal-100" },
-  { icon: "📝", title: "PDF to Word", description: "Put PDF pages in a Word file", href: "/pdf-to-word", iconBg: "bg-sky-100" },
+  { icon: "📝", title: "PDF to Word", description: "Edit PDF text in Word", href: "/pdf-to-word", iconBg: "bg-sky-100" },
   { icon: "📊", title: "PDF to Excel", description: "Extract PDF tables into Excel", href: "/pdf-to-excel", iconBg: "bg-emerald-100" },
   { icon: "📽️", title: "PDF to PowerPoint", description: "Turn PDF pages into slides", href: "/pdf-to-ppt", iconBg: "bg-orange-100" },
   { icon: "🎨", title: "JPG to PNG", description: "Convert and remove backgrounds", href: "/jpg-to-png", iconBg: "bg-purple-100" },
