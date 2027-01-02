@@ -18,7 +18,7 @@ export const tools: Tool[] = [
   { name: "Merge PDF", description: "Combine multiple PDF files into one document.", href: "/merge-pdf", category: "PDF Tools", status: "available" },
   { name: "Split PDF", description: "Split a PDF into separate files or selected page ranges.", href: "/split-pdf", category: "PDF Tools", status: "available" },
   { name: "Rotate PDF", description: "Rotate PDF pages and save a corrected document.", href: "/rotate-pdf", category: "PDF Tools", status: "available" },
-  { name: "Passport Photo Maker", description: "Create 35×45 mm or 2×2 inch passport-size photos, with an optional white border.", href: "/passport-photo", category: "Image Tools", status: "available", updated: "2027-01-02" },
+  { name: "Passport Photo Maker", description: "Create 35×45 mm or 2×2 inch passport-size photos, with an optional white border and 4×6 print sheet.", href: "/passport-photo", category: "Image Tools", status: "available", updated: "2027-01-02" },
   { name: "PDF to Word", description: "Turn a PDF into a Word file with text, tables and pictures you can edit.", href: "/pdf-to-word", category: "Convert", status: "available" },
   { name: "PDF to Excel", description: "Extract useful PDF tables into Excel format.", href: "/pdf-to-excel", category: "Convert", status: "available" },
   { name: "JPG to PNG", description: "Convert JPG images to PNG format with optional background removal and manual erase/restore tools.", href: "/jpg-to-png", category: "Image Tools", status: "available" },

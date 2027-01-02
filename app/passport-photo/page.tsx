@@ -90,6 +90,64 @@ function drawBorder(
   }
 }
 
+// A 4 × 6 inch photo sheet on its side, at 300 DPI.
+const SHEET_WIDTH = 6 * PRINT_DPI;
+const SHEET_HEIGHT = 4 * PRINT_DPI;
+const SHEET_GAP = mmToPx(1.7);
+const SHEET_MARGIN = mmToPx(3);
+
+/** As many exact-size photos as fit, centred, with room to cut between them. */
+function getSheetLayout({ widthPx, heightPx }: PhotoSize) {
+  const fit = (sheet: number, photo: number) =>
+    Math.floor(
+      (sheet - 2 * SHEET_MARGIN + SHEET_GAP) / (photo + SHEET_GAP)
+    );
+  const start = (sheet: number, photo: number, count: number) =>
+    Math.round((sheet - count * photo - (count - 1) * SHEET_GAP) / 2);
+
+  const columns = fit(SHEET_WIDTH, widthPx);
+  const rows = fit(SHEET_HEIGHT, heightPx);
+  const left = start(SHEET_WIDTH, widthPx, columns);
+  const top = start(SHEET_HEIGHT, heightPx, rows);
+
+  return Array.from({ length: columns * rows }, (_, index) => ({
+    x: left + (index % columns) * (widthPx + SHEET_GAP),
+    y: top + Math.floor(index / columns) * (heightPx + SHEET_GAP),
+  }));
+}
+
+function drawSheet(
+  sheet: HTMLCanvasElement,
+  photo: HTMLCanvasElement,
+  size: PhotoSize,
+  border: BorderOption,
+  scale = 1
+) {
+  const context = sheet.getContext("2d");
+
+  if (!context) return false;
+
+  sheet.width = SHEET_WIDTH * scale;
+  sheet.height = SHEET_HEIGHT * scale;
+  context.scale(scale, scale);
+  context.imageSmoothingQuality = "high";
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, SHEET_WIDTH, SHEET_HEIGHT);
+
+  for (const { x, y } of getSheetLayout(size)) {
+    // A thin line just outside the photo shows where to cut. The white
+    // border already has one.
+    if (border !== "white") {
+      context.fillStyle = "#a1a1aa";
+      context.fillRect(x - 1, y - 1, size.widthPx + 2, size.heightPx + 2);
+    }
+
+    context.drawImage(photo, x, y, size.widthPx, size.heightPx);
+  }
+
+  return true;
+}
+
 /*
  * Browsers save canvas JPEGs without a print size. Write 300 DPI into the
  * JFIF header so the photo prints at its real size in millimetres.
@@ -158,6 +216,7 @@ function AdjustmentSlider({
 export default function PassportPhotoPage() {
   const imageRef = useRef<HTMLImageElement | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const sheetPreviewRef = useRef<HTMLCanvasElement | null>(null);
   const latestFileRef = useRef(0);
   const dragRef = useRef({
     active: false,
@@ -460,7 +519,17 @@ export default function PassportPhotoPage() {
   const redrawPreview = () => {
     const canvas = previewCanvasRef.current;
 
-    if (canvas && imageLoaded) renderCrop(canvas);
+    if (!canvas || !imageLoaded || !renderCrop(canvas)) return;
+
+    if (sheetPreviewRef.current) {
+      drawSheet(
+        sheetPreviewRef.current,
+        canvas,
+        selectedSize,
+        border,
+        1 / 3
+      );
+    }
   };
 
   useEffect(() => {
@@ -618,6 +687,63 @@ export default function PassportPhotoPage() {
     return canvasToJpeg(canvas, 0.05);
   };
 
+  const saveBlob = (blob: Blob, suffix: string) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    const baseName =
+      fileName
+        .replace(/\.[^/.]+$/, "")
+        .replace(/[<>:"/\\|?*]+/g, "_")
+        .trim() || "passport-photo";
+
+    link.href = url;
+    link.download = `${baseName}-${suffix}.jpg`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const downloadSheet = async () => {
+    if (!imageLoaded) {
+      setError("Please upload a photo first.");
+      return;
+    }
+
+    setIsPreparingDownload(true);
+    setError("");
+
+    try {
+      const photo = document.createElement("canvas");
+      const sheet = document.createElement("canvas");
+
+      if (
+        !renderCrop(photo) ||
+        !drawSheet(sheet, photo, selectedSize, border)
+      ) {
+        throw new Error("Unable to prepare the print sheet.");
+      }
+
+      saveBlob(
+        await withPrintDpi(await canvasToJpeg(sheet, 0.95)),
+        "passport-4x6-sheet"
+      );
+    } catch (err) {
+      console.error("Print sheet export failed:", err);
+
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to create the print sheet."
+      );
+    } finally {
+      setIsPreparingDownload(false);
+    }
+  };
+
   const downloadPhoto = async () => {
     if (!imageLoaded) {
       setError("Please upload a photo first.");
@@ -649,23 +775,7 @@ export default function PassportPhotoPage() {
         );
       }
 
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      const baseName =
-        fileName
-          .replace(/\.[^/.]+$/, "")
-          .replace(/[<>:"/\\|?*]+/g, "_")
-          .trim() || "passport-photo";
-
-      link.href = url;
-      link.download = `${baseName}-passport.jpg`;
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      saveBlob(blob, "passport");
     } catch (err) {
       console.error("Passport photo export failed:", err);
 
@@ -1035,6 +1145,40 @@ export default function PassportPhotoPage() {
                     ? "Preparing Photo..."
                     : "Download Passport Photo"}
                 </button>
+
+                <div className="mt-6 rounded-2xl border border-zinc-200 p-4">
+                  <p className="text-sm font-semibold text-zinc-800">
+                    Print sheet
+                  </p>
+
+                  <p className="mt-1 text-sm text-zinc-500">
+                    {getSheetLayout(selectedSize).length} photos on one
+                    4 × 6 inch sheet
+                  </p>
+
+                  <canvas
+                    ref={sheetPreviewRef}
+                    role="img"
+                    aria-label="Preview of the print sheet"
+                    className="mt-3 aspect-[3/2] w-full border border-zinc-200 bg-white"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={downloadSheet}
+                    disabled={isPreparingDownload}
+                    className="mt-4 w-full rounded-xl border border-blue-600 bg-white px-6 py-3 font-semibold text-blue-600 transition hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Download 4 × 6 Print Sheet
+                  </button>
+
+                  <p className="mt-3 text-xs leading-5 text-zinc-500">
+                    Print on 4 × 6 inch photo paper at actual size
+                    (100%). “Fit to page” or borderless printing can
+                    change the photo size. The file size limit applies
+                    to the single photo only.
+                  </p>
+                </div>
 
                 <label
                   htmlFor="replace-passport-photo"
