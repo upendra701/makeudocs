@@ -11,6 +11,7 @@ import Cropper, {
 } from "react-easy-crop";
 
 import ReactCrop, {
+  type PercentCrop,
   type PixelCrop,
 } from "react-image-crop";
 
@@ -259,40 +260,18 @@ async function getCroppedImage(
    INITIAL FREE CROP
 ========================================================= */
 
-function getInitialFreeCrop(
-  width: number,
-  height: number
-): PixelCrop {
-  /*
-   * Start with a smaller selection.
-   *
-   * This gives the user room to move the
-   * selection upward/downward/sideways.
-   */
-  const cropWidth =
-    Math.round(width * 0.8);
-
-  const cropHeight =
-    Math.round(height * 0.8);
-
-  const x =
-    Math.round(
-      (width - cropWidth) / 2
-    );
-
-  const y =
-    Math.round(
-      (height - cropHeight) / 2
-    );
-
-  return {
-    unit: "px",
-    x,
-    y,
-    width: cropWidth,
-    height: cropHeight,
-  };
-}
+/*
+ * Kept as percentages of the picture, so the box fits
+ * whatever size the picture is shown at. It starts a
+ * little smaller than the picture so it can be moved.
+ */
+const INITIAL_FREE_CROP: PercentCrop = {
+  unit: "%",
+  x: 10,
+  y: 10,
+  width: 80,
+  height: 80,
+};
 
 /* =========================================================
    COMPONENT
@@ -345,9 +324,9 @@ export default function CropEditor({
   const [
     freeCrop,
     setFreeCrop,
-  ] = useState<
-    PixelCrop | undefined
-  >(undefined);
+  ] = useState<PercentCrop>(
+    INITIAL_FREE_CROP
+  );
 
   const [
     freeCropImage,
@@ -424,30 +403,6 @@ export default function CropEditor({
           rotated
         );
 
-        const loaded =
-          await createImage(
-            rotated
-          );
-
-        if (cancelled) {
-          return;
-        }
-
-        /*
-         * Only create the initial crop
-         * when entering Free Crop.
-         *
-         * Don't reset it every time the
-         * user drags it.
-         */
-        setFreeCrop(
-          (current) =>
-            current ??
-            getInitialFreeCrop(
-              loaded.naturalWidth,
-              loaded.naturalHeight
-            )
-        );
       } catch (error) {
         console.error(
           "Unable to prepare free crop:",
@@ -513,7 +468,9 @@ export default function CropEditor({
     if (
       value === undefined
     ) {
-      setFreeCrop(undefined);
+      setFreeCrop(
+        INITIAL_FREE_CROP
+      );
     }
   };
 
@@ -571,7 +528,9 @@ export default function CropEditor({
       null
     );
 
-    setFreeCrop(undefined);
+    setFreeCrop(
+        INITIAL_FREE_CROP
+      );
 
     setFreeCropImage(
       originalImage
@@ -590,79 +549,41 @@ export default function CropEditor({
        * FREE CROP
        */
       if (isFreeCrop) {
-        if (!freeCrop) {
-          alert(
-            "Please select an area to crop."
+        const source =
+          await createImage(
+            freeCropImage
           );
 
-          return;
-        }
+        const x = Math.round(
+          (freeCrop.x / 100) *
+            source.naturalWidth
+        );
 
-        const displayedImage =
-  document.querySelector(
-    'img[alt="Free crop"]'
-  ) as HTMLImageElement | null;
+        const y = Math.round(
+          (freeCrop.y / 100) *
+            source.naturalHeight
+        );
 
-if (!displayedImage) {
-  alert(
-    "Unable to read crop image."
-  );
-  return;
-}
-
-const naturalWidth =
-  displayedImage.naturalWidth;
-
-const naturalHeight =
-  displayedImage.naturalHeight;
-
-const renderedWidth =
-  displayedImage.clientWidth;
-
-const renderedHeight =
-  displayedImage.clientHeight;
-
-if (
-  !renderedWidth ||
-  !renderedHeight
-) {
-  alert(
-    "Unable to calculate crop area."
-  );
-  return;
-}
-
-const scaleX =
-  naturalWidth /
-  renderedWidth;
-
-const scaleY =
-  naturalHeight /
-  renderedHeight;
-
-const actualCrop: PixelCrop = {
-  unit: "px",
-
-  x: Math.round(
-    (freeCrop?.x ?? 0) *
-      scaleX
-  ),
-
-  y: Math.round(
-    (freeCrop?.y ?? 0) *
-      scaleY
-  ),
-
-  width: Math.round(
-    (freeCrop?.width ?? 0) *
-      scaleX
-  ),
-
-  height: Math.round(
-    (freeCrop?.height ?? 0) *
-      scaleY
-  ),
-};
+        /* Never read past the edge of the picture. */
+        const actualCrop: PixelCrop = {
+          unit: "px",
+          x,
+          y,
+          width: Math.min(
+            source.naturalWidth - x,
+            Math.round(
+              (freeCrop.width / 100) *
+                source.naturalWidth
+            )
+          ),
+          height: Math.min(
+            source.naturalHeight - y,
+            Math.round(
+              (freeCrop.height / 100) *
+                source.naturalHeight
+            )
+          ),
+        };
 
 const result =
   await getCroppedImage(
@@ -709,31 +630,6 @@ onApply(result);
       setIsProcessing(false);
     }
   };
-
-  /* =======================================================
-     IMAGE LOAD
-  ======================================================= */
-
-  const handleFreeCropImageLoad =
-    (
-      event: React.SyntheticEvent<HTMLImageElement>
-    ) => {
-      const target =
-        event.currentTarget;
-
-      /*
-       * If ReactCrop has no selection,
-       * create one.
-       */
-      setFreeCrop(
-        (current) =>
-          current ??
-          getInitialFreeCrop(
-            target.naturalWidth,
-            target.naturalHeight
-          )
-      );
-    };
 
   /* =======================================================
      RENDER
@@ -813,11 +709,11 @@ onApply(result);
         >
           <ReactCrop
             crop={freeCrop}
-            onChange={(nextCrop) => {
-              setFreeCrop(nextCrop);
+            onChange={(_pixels, percent) => {
+              setFreeCrop(percent);
             }}
-            onComplete={(nextCrop) => {
-              setFreeCrop(nextCrop);
+            onComplete={(_pixels, percent) => {
+              setFreeCrop(percent);
             }}
             keepSelection
             minWidth={20}
@@ -832,9 +728,6 @@ onApply(result);
             <img
               src={freeCropImage}
               alt="Free crop"
-              onLoad={
-                handleFreeCropImageLoad
-              }
               draggable={false}
               style={{
                 display: "block",
@@ -1128,7 +1021,7 @@ onApply(result);
                 disabled={
                   isProcessing ||
                   (isFreeCrop
-                    ? !freeCrop
+                    ? isRotatingFreeCrop
                     : !croppedAreaPixels)
                 }
                 className="flex-1 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none sm:px-7"
