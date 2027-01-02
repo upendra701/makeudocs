@@ -28,7 +28,7 @@ const tools = [
   { icon: "🖼️", title: "PDF to Images", description: "Extract pages from PDF as images", href: "/pdf-to-images", iconBg: "bg-purple-100" },
   { icon: "🗜️", title: "Compress PDF", description: "Reduce PDF file size with high quality", href: "/compress-pdf", iconBg: "bg-emerald-100" },
   { icon: "📑", title: "Merge PDF", description: "Combine multiple PDFs into one", href: "/merge-pdf", iconBg: "bg-orange-100" },
-  { icon: "🪪", title: "Passport Photo Maker", description: "Crop, add a border and resize your photo", href: "/passport-photo", iconBg: "bg-pink-100" },
+  { icon: "🪪", title: "Passport Photo Maker", description: "Crop, add a border and make a print sheet", href: "/passport-photo", iconBg: "bg-pink-100" },
   { icon: "✂️", title: "Split PDF", description: "Pick pages or ranges to extract", href: "/split-pdf", iconBg: "bg-amber-100" },
   { icon: "🔄", title: "Rotate PDF", description: "Turn PDF pages the right way up", href: "/rotate-pdf", iconBg: "bg-teal-100" },
   { icon: "📝", title: "PDF to Word", description: "Edit PDF text in Word", href: "/pdf-to-word", iconBg: "bg-sky-100" },
