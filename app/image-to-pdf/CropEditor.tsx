@@ -887,40 +887,43 @@ onApply(result);
               ZOOM
           ================================================= */}
 
-          <div className="mt-5">
+          {/* Zoom has no effect on a free crop box. */}
+          {!isFreeCrop && (
+            <div className="mt-5">
 
-            <div className="mb-2 flex items-center justify-between">
+              <div className="mb-2 flex items-center justify-between">
 
-              <label className="text-sm font-semibold text-zinc-800">
-                Zoom
-              </label>
+                <label className="text-sm font-semibold text-zinc-800">
+                  Zoom
+                </label>
 
-              <span className="rounded-md bg-zinc-100 px-2 py-1 text-sm text-zinc-500">
-                {zoom.toFixed(1)}×
-              </span>
+                <span className="rounded-md bg-zinc-100 px-2 py-1 text-sm text-zinc-500">
+                  {zoom.toFixed(1)}×
+                </span>
+
+              </div>
+
+              <input
+                type="range"
+                min="1"
+                max="3"
+                step="0.05"
+                value={zoom}
+                onChange={(
+                  event
+                ) =>
+                  setZoom(
+                    Number(
+                      event.target
+                        .value
+                    )
+                  )
+                }
+                className="w-full accent-blue-600"
+              />
 
             </div>
-
-            <input
-              type="range"
-              min="1"
-              max="3"
-              step="0.05"
-              value={zoom}
-              onChange={(
-                event
-              ) =>
-                setZoom(
-                  Number(
-                    event.target
-                      .value
-                  )
-                )
-              }
-              className="w-full accent-blue-600"
-            />
-
-          </div>
+          )}
 
           {/* =================================================
               ROTATION
