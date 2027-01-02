@@ -30,13 +30,27 @@ const icons: Record<string, { tone: Tone; paths: string[] }> = {
 
 const fallback = { tone: "blue" as Tone, paths: ["M14 3H6v18h12V7z", "M14 3v4h4"] };
 
-export function ToolIcon({ href, size = "md" }: { href: string; size?: "sm" | "md" }) {
+const boxSizes = { sm: "h-8 w-8 rounded-lg", md: "h-10 w-10 rounded-lg", lg: "h-16 w-16 rounded-2xl" };
+const glyphSizes = { sm: "h-[18px] w-[18px]", md: "h-[22px] w-[22px]", lg: "h-8 w-8" };
+
+/** Shown when a file is ready. */
+export function DoneIcon() {
+  return (
+    <span aria-hidden="true" className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+        <path d="m6 12.5 4 4 8-9" />
+      </svg>
+    </span>
+  );
+}
+
+export function ToolIcon({ href, size = "md" }: { href: string; size?: "sm" | "md" | "lg" }) {
   const { tone, paths } = icons[href] ?? fallback;
 
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-lg ${toneClasses[tone]} ${size === "sm" ? "h-8 w-8" : "h-10 w-10"}`}
+      className={`${size === "lg" ? "inline-flex" : "flex"} shrink-0 items-center justify-center ${toneClasses[tone]} ${boxSizes[size]}`}
     >
       <svg
         viewBox="0 0 24 24"
@@ -45,7 +59,7 @@ export function ToolIcon({ href, size = "md" }: { href: string; size?: "sm" | "m
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={size === "sm" ? "h-[18px] w-[18px]" : "h-[22px] w-[22px]"}
+        className={glyphSizes[size]}
       >
         {paths.map((path) => (
           <path key={path} d={path} />

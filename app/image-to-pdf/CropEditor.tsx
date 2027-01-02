@@ -30,7 +30,7 @@ type AspectOption = {
 
 const aspectOptions: AspectOption[] = [
   {
-    label: "✂️ Free Crop",
+    label: "Free Crop",
     value: undefined,
   },
   {
@@ -871,7 +871,7 @@ onApply(result);
     )}
 
     <div className="pointer-events-none absolute left-1/2 top-3 z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/70 px-3 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-sm sm:text-xs">
-      ✂️ Free Crop — drag image / crop area
+      Free Crop — drag image / crop area
     </div>
   </>
 ) : (

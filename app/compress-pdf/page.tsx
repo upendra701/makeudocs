@@ -5,6 +5,8 @@ import { compressPdfImages } from "./lib/compressPdf";
 import type { ImageSettings } from "./lib/compressPdf";
 import { convertPagesToPictures } from "./lib/pagesToPictures";
 import type { PictureSettings } from "./lib/pagesToPictures";
+import { ToolHeader } from "../components/ToolHeader";
+import { DoneIcon, ToolIcon } from "../components/ToolIcon";
 
 type CompressionMode = "balanced" | "strong" | "maximum";
 type CompressionMethod = "images" | "pictures";
@@ -201,37 +203,24 @@ export default function CompressPdfPage() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-6 py-10">
+    <main className="tool-page text-zinc-900">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdocs
-          </p>
-
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
-            Compress PDF
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-zinc-600">
-            Reduce PDF file size directly in your browser.
-            Your file stays on your device.
-          </p>
-        </div>
+        <ToolHeader title="Compress PDF">Reduce PDF file size directly in your browser. Your file stays on your device.</ToolHeader>
 
         {/* Upload */}
-        <section className="mt-10 rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm">
+        <section className="mt-10 rounded-2xl border border-zinc-200 bg-white p-8">
           <label
             htmlFor="compress-pdf-file"
             className="mx-auto flex max-w-xl cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-zinc-300 px-6 py-12 text-center transition hover:border-blue-400 hover:bg-blue-50"
           >
-            <div className="text-4xl">🗜️</div>
+            <ToolIcon href="/compress-pdf" size="lg" />
 
             <h2 className="mt-4 text-lg font-semibold text-zinc-900">
               Select a PDF
             </h2>
 
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-600">
               Choose a PDF to compress.
             </p>
 
@@ -255,7 +244,7 @@ export default function CompressPdfPage() {
                 {fileName}
               </p>
 
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-zinc-600">
                 Original size: {formatBytes(originalSize)}
               </p>
             </div>
@@ -264,12 +253,12 @@ export default function CompressPdfPage() {
 
         {/* Compression options */}
         {fileName && (
-          <section className="mt-8 rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm">
+          <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-8">
             <h2 className="text-xl font-bold text-zinc-900">
               Choose compression
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-zinc-500">
+            <p className="mt-2 text-sm leading-6 text-zinc-600">
               Only the images are compressed. Text stays sharp, and you can
               still select and search it.
             </p>
@@ -307,7 +296,7 @@ export default function CompressPdfPage() {
                     />
                   </div>
 
-                  <p className="mt-2 text-sm leading-6 text-zinc-500">
+                  <p className="mt-2 text-sm leading-6 text-zinc-600">
                     {setting.description}
                   </p>
                 </button>
@@ -318,7 +307,7 @@ export default function CompressPdfPage() {
               type="button"
               onClick={() => compressPdf("images")}
               disabled={isCompressing}
-              className="mt-7 w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
+              className="mt-7 w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
             >
               {isCompressing
                 ? `Compressing... ${progress}%`
@@ -327,7 +316,7 @@ export default function CompressPdfPage() {
 
             {isCompressing && (
               <div className="mt-5">
-                <div className="flex justify-between text-xs font-medium text-zinc-500">
+                <div className="flex justify-between text-xs font-medium text-zinc-600">
                   <span>Processing PDF</span>
 
                   <span>{progress}%</span>
@@ -346,15 +335,15 @@ export default function CompressPdfPage() {
 
         {/* Result */}
         {compressedBlob && (
-          <section className="mt-8 rounded-3xl border border-green-200 bg-white p-8 shadow-sm">
+          <section className="mt-8 rounded-2xl border border-green-200 bg-white p-8">
             <div className="text-center">
-              <div className="text-4xl">✅</div>
+              <DoneIcon />
 
               <h2 className="mt-4 text-2xl font-bold text-zinc-900">
                 PDF compressed successfully
               </h2>
 
-              <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-500">
+              <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-600">
                 {usedMethod === "images"
                   ? "Your text, links and page sizes are unchanged. Only the images were compressed."
                   : "Each page is now a picture, so the text can no longer be selected or searched."}
@@ -362,7 +351,7 @@ export default function CompressPdfPage() {
 
               <div className="mx-auto mt-6 grid max-w-2xl gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl bg-zinc-50 p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">
                     Original
                   </p>
                   <p className="mt-2 text-xl font-bold text-zinc-900">
@@ -392,7 +381,7 @@ export default function CompressPdfPage() {
               <button
                 type="button"
                 onClick={downloadCompressedPdf}
-                className="mt-7 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white shadow-lg transition hover:bg-blue-700"
+                className="mt-7 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white transition hover:bg-blue-700"
               >
                 Download Compressed PDF
               </button>
@@ -408,7 +397,7 @@ export default function CompressPdfPage() {
 
         {/* Fallback for PDFs without large images */}
         {canUsePictures && (
-          <section className="mt-8 rounded-3xl border border-amber-200 bg-amber-50 p-8 text-center">
+          <section className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
             <h2 className="text-lg font-bold text-zinc-900">
               Need a smaller file?
             </h2>
@@ -430,8 +419,8 @@ export default function CompressPdfPage() {
         )}
 
         {/* Privacy */}
-        <section className="mt-8 rounded-3xl border border-blue-100 bg-blue-50 p-8 text-center">
-          <div className="text-3xl">🔒</div>
+        <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-8 text-center">
+          
 
           <h3 className="mt-4 text-xl font-bold text-zinc-900">
             Your PDF stays in your browser

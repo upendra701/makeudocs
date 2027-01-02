@@ -1,5 +1,6 @@
 import { ChangeEvent, DragEvent, RefObject } from "react";
 import { formatFileSize, WORD_DOCUMENT_ACCEPT } from "../lib/fileUtils";
+import { ToolIcon } from "../../components/ToolIcon";
 
 type WordUploaderProps = {
   fileInputRef: RefObject<HTMLInputElement | null>;
@@ -33,7 +34,7 @@ export function WordUploader({
   };
 
   return (
-    <div className="mt-8 rounded-3xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6">
+    <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-6">
       <div
         onDragOver={(event) => {
           event.preventDefault();
@@ -45,22 +46,20 @@ export function WordUploader({
         className={`flex min-h-[280px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-10 text-center transition ${
           isDragging
             ? "border-blue-500 bg-blue-50"
-            : "border-zinc-300 bg-zinc-50 hover:border-blue-400 hover:bg-blue-50/50"
+            : "border-zinc-300 bg-white hover:border-blue-400 hover:bg-blue-50/50"
         }`}
       >
-        <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-3xl">
-          📄
-        </div>
-        <h2 className="text-lg font-bold text-zinc-900">
+        <ToolIcon href="/word-to-pdf" size="lg" />
+        <h2 className="mt-5 text-lg font-bold text-zinc-900">
           {isDragging ? "Drop your Word document here" : "Upload a Word document"}
         </h2>
-        <p className="mt-2 max-w-md text-sm leading-6 text-zinc-500">
+        <p className="mt-2 max-w-md text-sm leading-6 text-zinc-600">
           Drag and drop your .docx file here, or tap to choose one from your device.
         </p>
         <span className="mt-5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white">
           Choose Word File
         </span>
-        <p className="mt-4 text-xs text-zinc-400">Supported format: .docx</p>
+        <p className="mt-4 text-sm text-zinc-600">Supported format: .docx</p>
         <input
           ref={fileInputRef}
           type="file"
@@ -79,14 +78,12 @@ export function WordUploader({
       {selectedFile && (
         <div className="mt-5 rounded-2xl border border-zinc-200 bg-white p-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xl">
-              📄
-            </div>
+            <ToolIcon href="/word-to-pdf" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-zinc-900">
                 {selectedFile.name}
               </p>
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-zinc-600">
                 {formatFileSize(selectedFile.size)}
               </p>
             </div>

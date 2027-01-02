@@ -13,6 +13,8 @@ import { useWordDocument } from "./hooks/useWordDocument";
 import { useDocxRenderer } from "./hooks/useDocxRenderer";
 import { usePdfConverter } from "./hooks/usePdfConverter";
 import type { PdfResult } from "./types";
+import { ToolHeader } from "../components/ToolHeader";
+import { ToolIcon } from "../components/ToolIcon";
 
 
 export default function WordToPdfPage() {
@@ -621,18 +623,10 @@ export default function WordToPdfPage() {
   ===================================================== */
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8 sm:px-6 lg:py-12">
+    <main className="tool-page text-zinc-900">
       <div className="mx-auto max-w-5xl">
         {/* HEADER */}
-        <div className="text-center">
-          <div className="mb-3 text-4xl">📄</div>
-          <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
-            Word to PDF Converter
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-zinc-600 sm:text-base">
-            Convert your Word documents to PDF online with MakeUdocs. Upload a DOCX file, preview your document, and download a PDF ready for sharing, printing, applications or submission.
-          </p>
-        </div>
+        <ToolHeader title="Word to PDF Converter">Convert your Word documents to PDF online with MakeUdocs. Upload a DOCX file, preview your document, and download a PDF ready for sharing, printing, applications or submission.</ToolHeader>
         {/* UPLOAD CARD */}
         <WordUploader
           fileInputRef={fileInputRef}
@@ -651,7 +645,7 @@ export default function WordToPdfPage() {
             <div className="mb-3 flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-zinc-900">Document Preview</h2>
-                <p className="mt-1 text-xs text-zinc-500">Preview of your Word document</p>
+                <p className="mt-1 text-xs text-zinc-600">Preview of your Word document</p>
               </div>
               <div className="flex items-center gap-2">
                 {isEditingText && (
@@ -667,15 +661,15 @@ export default function WordToPdfPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-200 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200">
               {isRendering && (
                 <div className="flex min-h-[300px] items-center justify-center px-5 text-center">
                   <div>
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm">
-                      <span className="animate-pulse text-2xl">📄</span>
+                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white">
+                      <ToolIcon href="/word-to-pdf" />
                     </div>
                     <p className="text-sm font-semibold text-zinc-700">Preparing document preview...</p>
-                    <p className="mt-1 text-xs text-zinc-500">Please wait.</p>
+                    <p className="mt-1 text-xs text-zinc-600">Please wait.</p>
                   </div>
                 </div>
               )}
@@ -683,7 +677,7 @@ export default function WordToPdfPage() {
               {renderError && (
                 <div className="flex min-h-[250px] items-center justify-center px-5">
                   <div className="max-w-md rounded-2xl border border-red-200 bg-red-50 p-5 text-center">
-                    <div className="text-3xl">⚠️</div>
+                    
                     <p className="mt-3 text-sm font-semibold text-red-800">Conversion unavailable</p>
                     <p className="mt-2 text-xs leading-5 text-red-700">{renderError}</p>
                   </div>
@@ -735,12 +729,12 @@ export default function WordToPdfPage() {
                       : "bg-amber-600 text-white hover:bg-amber-700"
                   }`}
                 >
-                  {isEditingText ? "✓ Done Editing" : "✏️ Edit Text"}
+                  {isEditingText ? "✓ Done Editing" : "Edit Text"}
                 </button>
               </div>
 
               {isEditingText && (
-                <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-2 shadow-sm">
+                <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {/* FONT */}
                     <div className="flex items-center gap-1 rounded-xl border border-zinc-200 bg-white p-1">
@@ -781,7 +775,7 @@ export default function WordToPdfPage() {
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => runEditorCommand("bold")}
                         disabled={!editorSelectionActive}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-sm font-extrabold text-zinc-800 transition hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-35"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold text-zinc-800 transition hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-35"
                       >
                         B
                       </button>
@@ -882,7 +876,7 @@ export default function WordToPdfPage() {
               type="button"
               onClick={convertToPdf}
               disabled={isConverting}
-              className="w-full rounded-2xl bg-blue-600 px-5 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-2xl bg-blue-600 px-5 py-4 text-sm font-bold text-white transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isConverting ? "Converting to PDF..." : "Convert to PDF"}
             </button>
@@ -892,14 +886,14 @@ export default function WordToPdfPage() {
         {/* PDF RESULT */}
         {pdfResult && (
           <section className="mt-6">
-            <div className="rounded-3xl border border-emerald-200 bg-white p-4 shadow-sm sm:p-6">
+            <div className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-6">
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-xl">
                   ✓
                 </div>
                 <div className="min-w-0 flex-1">
                   <h2 className="text-lg font-bold text-zinc-900">PDF Ready</h2>
-                  <p className="mt-1 truncate text-xs text-zinc-500">{getPdfFileName()}</p>
+                  <p className="mt-1 truncate text-xs text-zinc-600">{getPdfFileName()}</p>
                 </div>
               </div>
 
@@ -931,7 +925,7 @@ export default function WordToPdfPage() {
                     placeholder="Enter PDF file name"
                     className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm font-medium text-zinc-900 outline-none placeholder:text-zinc-400"
                   />
-                  <div className="flex items-center border-l border-zinc-200 bg-zinc-50 px-3 text-sm font-medium text-zinc-500">
+                  <div className="flex items-center border-l border-zinc-200 bg-zinc-50 px-3 text-sm font-medium text-zinc-600">
                     .pdf
                   </div>
                 </div>
@@ -944,7 +938,7 @@ export default function WordToPdfPage() {
                   disabled={!sanitizePdfFileName(pdfFileName)}
                   className="flex-1 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  ⬇️ Download PDF
+                  Download PDF
                 </button>
                 <button
                   type="button"

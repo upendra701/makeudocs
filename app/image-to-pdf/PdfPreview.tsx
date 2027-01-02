@@ -244,7 +244,7 @@ export default function PdfPreview({
         >
           {isDownloading
             ? "Preparing..."
-            : "⬇ Download PDF"}
+            : "Download PDF"}
         </button>
 
       </header>

@@ -7,6 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { ToolHeader } from "../components/ToolHeader";
+import { ToolIcon } from "../components/ToolIcon";
 
 type CompressionOption = "best" | "500" | "200" | "100";
 
@@ -193,7 +195,7 @@ function AdjustmentSlider({
           {label}
         </label>
 
-        <span className="text-xs font-semibold text-zinc-500">
+        <span className="text-xs font-semibold text-zinc-600">
           {value > 0 ? `+${value}` : value}
         </span>
       </div>
@@ -790,38 +792,25 @@ export default function PassportPhotoPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-zinc-50 px-3 py-6 sm:px-6 sm:py-10">
+    <main className="tool-page text-zinc-900 overflow-x-hidden">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdocs
-          </p>
-
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
-            Passport Photo Maker
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-zinc-600">
-            Crop your photo to passport size, add a white border and
-            download it for printing or online forms.
-          </p>
-        </div>
+        <ToolHeader title="Passport Photo Maker">Crop your photo to passport size, add a white border and download it for printing or online forms.</ToolHeader>
 
         {/* Upload */}
         {!imageUrl && (
-          <section className="mt-10 rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm">
+          <section className="mt-10 rounded-2xl border border-zinc-200 bg-white p-8">
             <label
               htmlFor="passport-photo-file"
               className="mx-auto flex max-w-xl cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-zinc-300 px-6 py-12 text-center transition hover:border-blue-400 hover:bg-blue-50"
             >
-              <div className="text-5xl">📷</div>
+              <ToolIcon href="/passport-photo" size="lg" />
 
               <h2 className="mt-4 text-lg font-semibold text-zinc-900">
                 Upload your photo
               </h2>
 
-              <p className="mt-2 text-sm text-zinc-500">
+              <p className="mt-2 text-sm text-zinc-600">
                 JPG, JPEG, or PNG
               </p>
 
@@ -842,7 +831,7 @@ export default function PassportPhotoPage() {
 
         {/* Editor */}
         {imageUrl && (
-          <section className="mt-8 rounded-3xl border border-zinc-200 bg-white p-3 shadow-sm sm:mt-10 sm:p-8">
+          <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-3 sm:mt-10 sm:p-8">
             <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
               {/* Crop editor */}
               <div>
@@ -852,7 +841,7 @@ export default function PassportPhotoPage() {
                       Position your photo
                     </h2>
 
-                    <p className="mt-1 text-sm text-zinc-500">
+                    <p className="mt-1 text-sm text-zinc-600">
                       Drag the image and use the zoom control to
                       position yourself inside the crop.
                     </p>
@@ -869,7 +858,7 @@ export default function PassportPhotoPage() {
 
                 <div className="mt-6 flex w-full justify-center overflow-hidden rounded-2xl bg-zinc-100 p-2 sm:overflow-auto sm:p-6">
                   <div
-                    className="relative max-w-full cursor-grab select-none active:cursor-grabbing overflow-hidden bg-white shadow-lg"
+                    className="relative max-w-full cursor-grab select-none active:cursor-grabbing overflow-hidden bg-white"
                     style={{
                       width: previewWidth,
                       height: previewHeight,
@@ -896,8 +885,8 @@ export default function PassportPhotoPage() {
                     {/* Crop guide */}
                     <div className="pointer-events-none absolute inset-0 border-2 border-white/80 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.2)]" />
 
-                    <div className="pointer-events-none absolute inset-x-5 top-1/2 h-px bg-white/70 shadow-[0_0_2px_rgba(0,0,0,0.7)]" />
-                    <div className="pointer-events-none absolute inset-y-5 left-1/2 w-px bg-white/70 shadow-[0_0_2px_rgba(0,0,0,0.7)]" />
+                    <div className="pointer-events-none absolute inset-x-5 top-1/2 h-px bg-white/70" />
+                    <div className="pointer-events-none absolute inset-y-5 left-1/2 w-px bg-white/70" />
                   </div>
                 </div>
               </div>
@@ -934,7 +923,7 @@ export default function PassportPhotoPage() {
                               {size.label}
                             </p>
 
-                            <p className="mt-1 text-sm text-zinc-500">
+                            <p className="mt-1 text-sm text-zinc-600">
                               {size.widthMm} × {size.heightMm} mm
                             </p>
                           </div>
@@ -958,7 +947,7 @@ export default function PassportPhotoPage() {
                       Zoom
                     </p>
 
-                    <span className="text-sm font-medium text-zinc-500">
+                    <span className="text-sm font-medium text-zinc-600">
                       {zoom.toFixed(2)}×
                     </span>
                   </div>
@@ -975,7 +964,7 @@ export default function PassportPhotoPage() {
                     className="mt-4 w-full accent-blue-600"
                   />
 
-                  <div className="mt-1 flex justify-between text-xs text-zinc-400">
+                  <div className="mt-1 flex justify-between text-sm text-zinc-600">
                     <span>1×</span>
                     <span>{MAX_ZOOM}×</span>
                   </div>
@@ -1009,7 +998,7 @@ export default function PassportPhotoPage() {
                     ))}
                   </div>
 
-                  <p className="mt-2 text-xs leading-5 text-zinc-500">
+                  <p className="mt-2 text-sm leading-6 text-zinc-600">
                     A border is for printed photos. For online
                     applications, choose No border unless the form
                     asks for one.
@@ -1065,7 +1054,7 @@ export default function PassportPhotoPage() {
                       onChange={setSharpness}
                     />
 
-                    <p className="text-xs leading-5 text-zinc-500">
+                    <p className="text-sm leading-6 text-zinc-600">
                       Higher values enhance edges and fine details.
                       For passport photos, moderate sharpness is
                       usually best.
@@ -1116,7 +1105,7 @@ export default function PassportPhotoPage() {
                           />
                         </div>
 
-                        <p className="mt-1 text-xs text-zinc-500">
+                        <p className="mt-1 text-xs text-zinc-600">
                           {description}
                         </p>
                       </button>
@@ -1129,7 +1118,7 @@ export default function PassportPhotoPage() {
                     Selected format
                   </p>
 
-                  <p className="mt-1 text-sm text-zinc-500">
+                  <p className="mt-1 text-sm text-zinc-600">
                     {selectedSize.widthMm} × {selectedSize.heightMm} mm
                     · {selectedSize.widthPx} × {selectedSize.heightPx} px · JPEG
                   </p>
@@ -1139,7 +1128,7 @@ export default function PassportPhotoPage() {
                   type="button"
                   onClick={downloadPhoto}
                   disabled={isPreparingDownload}
-                  className="mt-7 w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
+                  className="mt-7 w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
                 >
                   {isPreparingDownload
                     ? "Preparing Photo..."
@@ -1151,7 +1140,7 @@ export default function PassportPhotoPage() {
                     Print sheet
                   </p>
 
-                  <p className="mt-1 text-sm text-zinc-500">
+                  <p className="mt-1 text-sm text-zinc-600">
                     {getSheetLayout(selectedSize).length} photos on one
                     4 × 6 inch sheet
                   </p>
@@ -1172,7 +1161,7 @@ export default function PassportPhotoPage() {
                     Download 4 × 6 Print Sheet
                   </button>
 
-                  <p className="mt-3 text-xs leading-5 text-zinc-500">
+                  <p className="mt-3 text-sm leading-6 text-zinc-600">
                     Print on 4 × 6 inch photo paper at actual size
                     (100%). “Fit to page” or borderless printing can
                     change the photo size. The file size limit applies
@@ -1206,8 +1195,8 @@ export default function PassportPhotoPage() {
         )}
 
         {/* Privacy */}
-        <section className="mt-8 rounded-3xl border border-blue-100 bg-blue-50 p-5 text-center sm:p-8">
-          <div className="text-3xl">🔒</div>
+        <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-5 text-center sm:p-8">
+          
 
           <h3 className="mt-4 text-xl font-bold text-zinc-900">
             Your photo stays in your browser

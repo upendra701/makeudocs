@@ -6,6 +6,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { ToolHeader } from "../components/ToolHeader";
+import { ToolIcon } from "../components/ToolIcon";
 
 type PdfDocument = Awaited<
   ReturnType<typeof import("pdfjs-dist")["getDocument"]>
@@ -357,36 +359,24 @@ export default function PdfToImagesPage() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-6 py-10">
+    <main className="tool-page text-zinc-900">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdocs
-          </p>
-
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
-            PDF to Images
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-zinc-600">
-            Convert every PDF page into a PNG image directly in your browser.
-          </p>
-        </div>
+        <ToolHeader title="PDF to Images">Convert every PDF page into a PNG image directly in your browser.</ToolHeader>
 
         {/* Upload */}
-        <section className="mt-10 rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm">
+        <section className="mt-10 rounded-2xl border border-zinc-200 bg-white p-8">
           <label
             htmlFor="pdf-file"
             className="mx-auto flex max-w-xl cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-zinc-300 px-6 py-12 text-center transition hover:border-blue-400 hover:bg-blue-50"
           >
-            <div className="text-4xl">📄</div>
+            <ToolIcon href="/pdf-to-images" size="lg" />
 
             <h2 className="mt-4 text-lg font-semibold text-zinc-900">
               Select a PDF
             </h2>
 
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-600">
               Upload a PDF to render all of its pages.
             </p>
 
@@ -410,7 +400,7 @@ export default function PdfToImagesPage() {
               </p>
 
               {pageCount > 0 && (
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="mt-1 text-xs text-zinc-600">
                   {pageCount} page{pageCount === 1 ? "" : "s"} detected
                 </p>
               )}
@@ -499,7 +489,7 @@ export default function PdfToImagesPage() {
               ).map((pageNumber) => (
                 <article
                   key={pageNumber}
-                  className="overflow-hidden rounded-3xl border border-zinc-200 bg-white p-4 shadow-sm"
+                  className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-4"
                 >
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <h3 className="text-sm font-bold text-zinc-900">
@@ -507,7 +497,7 @@ export default function PdfToImagesPage() {
                     </h3>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-zinc-500">
+                      <span className="text-xs text-zinc-600">
                         {pageNumber <= renderedPages
                           ? "Rendered"
                           : "Waiting"}

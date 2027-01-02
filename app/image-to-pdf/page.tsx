@@ -14,6 +14,8 @@ import {
   PDF_QUALITY_SETTINGS,
   type PdfQuality,
 } from "./pdfGenerator";
+import { ToolHeader } from "../components/ToolHeader";
+import { ToolIcon } from "../components/ToolIcon";
 
 type EditSnapshot = {
   preview: string;
@@ -673,44 +675,28 @@ const sanitizeFileName = (
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-4 py-8 sm:px-6 sm:py-16">
+    <main className="tool-page text-zinc-900">
       <div className="mx-auto max-w-5xl">
 
         {/* HEADER */}
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdocs
-          </p>
-
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl">
-            Image to PDF
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-base text-zinc-600 sm:text-lg">
-            Turn your assignment photos
-            into a clean,
-            submission-ready PDF.
-          </p>
-        </div>
+        <ToolHeader title="Image to PDF">Turn your assignment photos into a clean, submission-ready PDF.</ToolHeader>
 
         {/* UPLOAD */}
-        <div className="mt-8 rounded-3xl border-2 border-dashed border-zinc-300 bg-white p-6 text-center sm:mt-12 sm:p-14">
+        <div className="mt-8 rounded-2xl border-2 border-dashed border-zinc-300 bg-white p-6 text-center sm:mt-12 sm:p-14">
 
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-3xl sm:h-16 sm:w-16">
-            📸
-          </div>
+          <ToolIcon href="/image-to-pdf" size="lg" />
 
           <h2 className="mt-5 text-lg font-semibold text-zinc-900 sm:mt-6 sm:text-xl">
             Upload your images
           </h2>
 
-          <p className="mt-2 text-sm text-zinc-500">
+          <p className="mt-2 text-sm text-zinc-600">
             Select JPG or PNG images
             from your device.
           </p>
 
           <label className="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-700 sm:mt-7 sm:w-auto sm:px-7">
-            📸 Select Images
+            Select Images
 
             <input
               type="file"
@@ -723,7 +709,7 @@ const sanitizeFileName = (
             />
           </label>
 
-          <p className="mt-4 text-xs text-zinc-400">
+          <p className="mt-4 text-sm text-zinc-600">
             Your files are processed
             in your browser.
           </p>
@@ -731,7 +717,7 @@ const sanitizeFileName = (
 
         {/* SELECTED PAGES */}
         {images.length > 0 && (
-          <section className="mt-8 rounded-3xl border border-zinc-200 bg-white p-4 sm:mt-10 sm:p-8">
+          <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-4 sm:mt-10 sm:p-8">
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
@@ -740,7 +726,7 @@ const sanitizeFileName = (
                   Selected pages
                 </h2>
 
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-zinc-600">
                   {images.length}{" "}
                   {images.length ===
                   1
@@ -810,7 +796,7 @@ const sanitizeFileName = (
 
                       {/* FILE NAME */}
                       <div className="border-t border-zinc-200 px-3 pt-3">
-                        <p className="truncate text-xs text-zinc-500">
+                        <p className="truncate text-xs text-zinc-600">
                           {
                             image.file
                               .name
@@ -834,7 +820,7 @@ const sanitizeFileName = (
                             disabled={
                               !canUndo
                             }
-                            className="rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm font-semibold text-zinc-700 shadow-sm transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-30"
+                            className="rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-30"
                           >
                             ↶ Undo
                           </button>
@@ -849,7 +835,7 @@ const sanitizeFileName = (
                             disabled={
                               !canRedo
                             }
-                            className="rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm font-semibold text-zinc-700 shadow-sm transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-30"
+                            className="rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-30"
                           >
                             ↷ Redo
                           </button>
@@ -861,7 +847,7 @@ const sanitizeFileName = (
                                 image.id
                               )
                             }
-                            className="rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm font-semibold text-zinc-700 shadow-sm transition hover:bg-zinc-50"
+                            className="rounded-lg border border-zinc-300 bg-white px-2 py-2 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50"
                           >
                             ↩ Reset
                           </button>
@@ -883,7 +869,7 @@ const sanitizeFileName = (
                               index ===
                               0
                             }
-                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-30"
+                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-30"
                             title="Move left"
                           >
                             ←
@@ -902,7 +888,7 @@ const sanitizeFileName = (
                               images.length -
                                 1
                             }
-                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-30"
+                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-30"
                             title="Move right"
                           >
                             →
@@ -915,10 +901,10 @@ const sanitizeFileName = (
                                 image.id
                               )
                             }
-                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
                             title="Crop image"
                           >
-                            ✂️
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M7 3v14h14M3 7h14v14" /></svg>
                           </button>
 
                           <button
@@ -928,7 +914,7 @@ const sanitizeFileName = (
                                 image.id
                               )
                             }
-                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 shadow-sm transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
+                            className="flex items-center justify-center rounded-lg border border-zinc-300 bg-white py-2.5 text-lg font-bold text-zinc-700 transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700"
                             title="Rotate 90 degrees"
                           >
                             ↻
@@ -941,10 +927,10 @@ const sanitizeFileName = (
                                 image.id
                               )
                             }
-                            className="flex items-center justify-center rounded-lg border border-red-300 bg-red-50 py-2.5 text-lg font-bold text-red-600 shadow-sm transition hover:border-red-400 hover:bg-red-100"
+                            className="flex items-center justify-center rounded-lg border border-red-300 bg-red-50 py-2.5 text-lg font-bold text-red-600 transition hover:border-red-400 hover:bg-red-100"
                             title="Remove image"
                           >
-                            🗑
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" /></svg>
                           </button>
 
                         </div>
@@ -971,7 +957,7 @@ const sanitizeFileName = (
                 PDF file name
               </label>
 
-              <div className="flex items-center overflow-hidden rounded-xl border border-zinc-300 bg-white shadow-sm focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+              <div className="flex items-center overflow-hidden rounded-xl border border-zinc-300 bg-white focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
 
                 <input
                   id="pdf-file-name"
@@ -993,7 +979,7 @@ const sanitizeFileName = (
 
               </div>
 
-              <p className="mt-2 text-left text-xs text-zinc-400">
+              <p className="mt-2 text-left text-sm text-zinc-600">
                 Choose a name for your downloaded PDF.
               </p>
               <div className="mt-5">
@@ -1063,7 +1049,7 @@ const sanitizeFileName = (
 
             </div>
 
-            <p className="mt-1 pl-7 text-xs text-zinc-500">
+            <p className="mt-1 pl-7 text-xs text-zinc-600">
               {settings.description}
             </p>
 
@@ -1088,14 +1074,14 @@ const sanitizeFileName = (
                 disabled={
                   isGeneratingPdf
                 }
-                className="mt-5 w-full rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white shadow-lg transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="mt-5 w-full rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {isGeneratingPdf
                   ? "Creating PDF..."
-                  : "📄 Create PDF"}
+                  : "Create PDF"}
               </button>
 
-              <p className="mt-3 text-xs text-zinc-400">
+              <p className="mt-3 text-sm text-zinc-600">
                 Your PDF is created
                 directly in your browser.
               </p>

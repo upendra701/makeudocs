@@ -2,6 +2,8 @@
 
 import { PDFDocument, degrees } from "pdf-lib";
 import { useRef, useState } from "react";
+import { ToolHeader } from "../components/ToolHeader";
+import { ToolIcon } from "../components/ToolIcon";
 
 type Rotation = 90 | 180 | 270;
 type PdfDocument = Awaited<ReturnType<typeof import("pdfjs-dist")["getDocument"]>>["promise"] extends Promise<infer T> ? T : never;
@@ -113,60 +115,55 @@ export default function RotatePdfPage() {
   const previewProgress = pageCount ? Math.round((renderedPages / pageCount) * 100) : 0;
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-6 py-10 text-zinc-900 sm:py-14">
+    <main className="tool-page text-zinc-900">
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-3xl shadow-sm">🔄</div>
-          <p className="mt-5 text-xs font-extrabold uppercase tracking-[.2em] text-blue-600">MakeUdocs PDF Tools</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl">Rotate PDF</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-zinc-500">Preview every page, choose exactly what to rotate, see the rotation before downloading, and keep everything in your browser.</p>
-        </div>
+        <ToolHeader title="Rotate PDF">Preview every page, choose exactly what to rotate, see the rotation before downloading, and keep everything in your browser.</ToolHeader>
 
-        <section className="mt-10 rounded-[28px] border border-zinc-200 bg-white p-5 shadow-[0_24px_60px_rgba(15,23,42,.07)] sm:p-7">
+        <section className="mt-10 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-7">
           {!file ? (
-            <label htmlFor="rotate-pdf-file" className="group flex min-h-[300px] cursor-pointer flex-col items-center justify-center rounded-[22px] border-2 border-dashed border-zinc-300 bg-gradient-to-b from-white to-slate-50 px-6 text-center transition hover:border-blue-300 hover:bg-blue-50/30">
+            <label htmlFor="rotate-pdf-file" className="group flex min-h-[300px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-300 bg-white px-6 text-center transition hover:border-blue-300 hover:bg-blue-50/30">
               <input ref={inputRef} id="rotate-pdf-file" type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => choose(e.target.files?.[0])} />
-              <span className="flex h-20 w-20 items-center justify-center rounded-[24px] bg-blue-50 text-4xl shadow-sm">📄</span>
-              <h2 className="mt-6 text-xl font-extrabold">Select a PDF</h2>
-              <p className="mt-2 text-sm text-zinc-500">Your actual PDF pages will appear here as previews.</p>
-              <span className="mt-6 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-3 text-sm font-extrabold text-white shadow-lg">Choose PDF →</span>
+              <ToolIcon href="/rotate-pdf" size="lg" />
+              <h2 className="mt-6 text-xl font-semibold">Select a PDF</h2>
+              <p className="mt-2 text-sm text-zinc-600">Your actual PDF pages will appear here as previews.</p>
+              <span className="mt-6 rounded-xl bg-blue-600 hover:bg-blue-700 px-6 py-3 text-sm font-semibold text-white">Choose PDF</span>
             </label>
           ) : (
             <div>
               <div className="flex flex-col gap-4 rounded-2xl border border-blue-100 bg-blue-50/50 p-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex min-w-0 items-center gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-2xl shadow-sm">📄</span><div className="min-w-0"><p className="truncate text-sm font-extrabold">{file.name}</p><p className="mt-1 text-xs text-zinc-500">{(file.size / 1024 / 1024).toFixed(2)} MB · {pageCount} pages</p></div></div>
-                <button type="button" onClick={() => inputRef.current?.click()} disabled={busy || loading} className="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-extrabold text-zinc-700 shadow-sm hover:border-blue-200 hover:text-blue-600">Choose another</button>
+                <div className="flex min-w-0 items-center gap-3"><ToolIcon href="/rotate-pdf" /><div className="min-w-0"><p className="truncate text-sm font-semibold">{file.name}</p><p className="mt-1 text-xs text-zinc-600">{(file.size / 1024 / 1024).toFixed(2)} MB · {pageCount} pages</p></div></div>
+                <button type="button" onClick={() => inputRef.current?.click()} disabled={busy || loading} className="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 hover:border-blue-200 hover:text-blue-600">Choose another</button>
                 <input ref={inputRef} id="rotate-pdf-file-replace" type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => choose(e.target.files?.[0])} />
               </div>
 
-              {loading && <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/50 p-8 text-center"><div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" /><p className="mt-4 text-sm font-extrabold">Preparing your PDF preview…</p><p className="mt-1 text-xs text-zinc-500">Reading the document locally in your browser.</p></div>}
+              {loading && <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/50 p-8 text-center"><div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600" /><p className="mt-4 text-sm font-semibold">Preparing your PDF preview…</p><p className="mt-1 text-xs text-zinc-600">Reading the document locally in your browser.</p></div>}
 
               {pageCount > 0 && !loading && <>
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-extrabold">Preview & select pages</h2><p className="mt-1 text-xs text-zinc-500">Click a page to include or exclude it. Selected pages show the rotation preview.</p></div><div className="flex gap-2"><button type="button" onClick={selectAll} disabled={busy} className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-bold shadow-sm">Select all</button><button type="button" onClick={clear} disabled={busy} className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-bold shadow-sm">Clear</button></div></div>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-semibold">Preview & select pages</h2><p className="mt-1 text-xs text-zinc-600">Click a page to include or exclude it. Selected pages show the rotation preview.</p></div><div className="flex gap-2"><button type="button" onClick={selectAll} disabled={busy} className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-bold">Select all</button><button type="button" onClick={clear} disabled={busy} className="rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-bold">Clear</button></div></div>
                 {renderedPages < pageCount && <div className="mt-4 rounded-xl border border-zinc-200 bg-zinc-50 p-3"><div className="flex items-center justify-between text-xs font-bold text-zinc-600"><span>Rendering page previews</span><span>{renderedPages} / {pageCount}</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-zinc-200"><div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${previewProgress}%` }} /></div></div>}
 
                 <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
                   {Array.from({ length: pageCount }, (_, index) => {
                     const isSelected = selected.has(index); const isRendered = index + 1 <= renderedPages;
-                    return <button key={index} type="button" onClick={() => toggle(index)} disabled={busy || !isRendered} aria-label={`Page ${index + 1}${isSelected ? ", selected" : ", not selected"}`} className={`group relative overflow-hidden rounded-2xl border-2 p-2 text-left transition hover:-translate-y-0.5 ${isSelected ? "border-blue-500 bg-blue-50 shadow-lg" : "border-zinc-200 bg-zinc-50 opacity-70 hover:opacity-100"}`}>
+                    return <button key={index} type="button" onClick={() => toggle(index)} disabled={busy || !isRendered} aria-label={`Page ${index + 1}${isSelected ? ", selected" : ", not selected"}`} className={`group relative overflow-hidden rounded-2xl border-2 p-2 text-left transition  ${isSelected ? "border-blue-500 bg-blue-50 shadow-lg" : "border-zinc-200 bg-zinc-50 opacity-70 hover:opacity-100"}`}>
                       <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 p-2 sm:h-56">
                         <canvas ref={(canvas) => { canvasRefs.current[index + 1] = canvas; }} className="max-h-full max-w-full rounded-sm bg-white shadow-md transition-transform duration-300" style={{ transform: isSelected ? `rotate(${rotation}deg)` : "rotate(0deg)" }} />
                         {!isRendered && <div className="absolute inset-0 flex items-center justify-center bg-zinc-100/90"><div className="h-7 w-7 animate-spin rounded-full border-4 border-zinc-200 border-t-blue-500" /></div>}
                       </div>
-                      <div className="flex items-center justify-between px-1 pb-1 pt-3"><span className="text-xs font-extrabold text-zinc-800">Page {index + 1}</span>{isSelected && <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-black text-white">✓</span>}</div>
-                      {isSelected && <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2 py-1 text-[10px] font-extrabold text-blue-700 shadow-sm">Preview {rotation}°</span>}
+                      <div className="flex items-center justify-between px-1 pb-1 pt-3"><span className="text-xs font-semibold text-zinc-800">Page {index + 1}</span>{isSelected && <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">✓</span>}</div>
+                      {isSelected && <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2 py-1 text-[10px] font-semibold text-blue-700">Preview {rotation}°</span>}
                     </button>;
                   })}
                 </div>
 
-                <div className="mt-7 rounded-2xl border border-zinc-200 bg-zinc-50 p-5"><div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-extrabold">Rotation</h2><p className="mt-1 text-xs text-zinc-500">Selected pages: <strong>{selected.size}</strong> · Thumbnails update instantly.</p></div><div className="flex gap-2">{([90, 180, 270] as Rotation[]).map((value) => <button key={value} type="button" onClick={() => { setRotation(value); setDone(false); }} disabled={busy} className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold transition ${rotation === value ? "border-blue-500 bg-blue-600 text-white shadow-md" : "border-zinc-200 bg-white text-zinc-700 hover:border-blue-200"}`}>{value}°</button>)}</div></div><button type="button" onClick={rotate} disabled={busy || selected.size === 0 || renderedPages !== pageCount} className="mt-5 w-full rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-5 py-4 text-sm font-extrabold text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-60">{busy ? `Rotating… ${progress}%` : renderedPages !== pageCount ? "Preparing Preview…" : "Rotate Selected Pages →"}</button>{busy && <div className="mt-4 h-2 overflow-hidden rounded-full bg-blue-100"><div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${progress}%` }} /></div>}{done && !busy && <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800">✓ Rotated {selected.size} page{selected.size === 1 ? "" : "s"}. Your updated PDF is in your downloads folder.</div>}</div>
+                <div className="mt-7 rounded-2xl border border-zinc-200 bg-zinc-50 p-5"><div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-base font-semibold">Rotation</h2><p className="mt-1 text-xs text-zinc-600">Selected pages: <strong>{selected.size}</strong> · Thumbnails update instantly.</p></div><div className="flex gap-2">{([90, 180, 270] as Rotation[]).map((value) => <button key={value} type="button" onClick={() => { setRotation(value); setDone(false); }} disabled={busy} className={`rounded-xl border px-4 py-2.5 text-xs font-semibold transition ${rotation === value ? "border-blue-500 bg-blue-600 text-white shadow-md" : "border-zinc-200 bg-white text-zinc-700 hover:border-blue-200"}`}>{value}°</button>)}</div></div><button type="button" onClick={rotate} disabled={busy || selected.size === 0 || renderedPages !== pageCount} className="mt-5 w-full rounded-2xl bg-blue-600 hover:bg-blue-700 px-5 py-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">{busy ? `Rotating… ${progress}%` : renderedPages !== pageCount ? "Preparing Preview…" : "Rotate Selected Pages"}</button>{busy && <div className="mt-4 h-2 overflow-hidden rounded-full bg-blue-100"><div className="h-full rounded-full bg-blue-600 transition-all" style={{ width: `${progress}%` }} /></div>}{done && !busy && <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800">✓ Rotated {selected.size} page{selected.size === 1 ? "" : "s"}. Your updated PDF is in your downloads folder.</div>}</div>
               </>}
               {error && <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700">{error}</div>}
             </div>
           )}
         </section>
 
-        <section className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm"><span className="text-xl">👁️</span><h3 className="mt-3 text-sm font-extrabold">Real page previews</h3><p className="mt-1 text-xs leading-5 text-zinc-500">See the actual content of every PDF page before changing it.</p></div><div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm"><span className="text-xl">🔄</span><h3 className="mt-3 text-sm font-extrabold">Live rotation preview</h3><p className="mt-1 text-xs leading-5 text-zinc-500">Choose 90°, 180°, or 270° and see selected thumbnails rotate instantly.</p></div><div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm"><span className="text-xl">🔒</span><h3 className="mt-3 text-sm font-extrabold">Private</h3><p className="mt-1 text-xs leading-5 text-zinc-500">Your PDF is rendered and processed locally in your browser.</p></div></section>
+        <section className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-2xl border border-zinc-200 bg-white p-5"><h3 className="text-sm font-semibold">Real page previews</h3><p className="mt-1 text-sm leading-6 text-zinc-600">See the actual content of every PDF page before changing it.</p></div><div className="rounded-2xl border border-zinc-200 bg-white p-5"><h3 className="text-sm font-semibold">Live rotation preview</h3><p className="mt-1 text-sm leading-6 text-zinc-600">Choose 90°, 180°, or 270° and see selected thumbnails rotate instantly.</p></div><div className="rounded-2xl border border-zinc-200 bg-white p-5"><h3 className="text-sm font-semibold">Private</h3><p className="mt-1 text-sm leading-6 text-zinc-600">Your PDF is rendered and processed locally in your browser.</p></div></section>
       </div>
     </main>
   );

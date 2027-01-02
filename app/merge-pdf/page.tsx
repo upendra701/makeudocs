@@ -2,6 +2,8 @@
 
 import { ChangeEvent, useState } from "react";
 import { PDFDocument } from "pdf-lib";
+import { ToolHeader } from "../components/ToolHeader";
+import { DoneIcon, ToolIcon } from "../components/ToolIcon";
 
 type PdfItem = {
   id: string;
@@ -196,37 +198,24 @@ export default function MergePdfPage() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-50 px-6 py-10">
+    <main className="tool-page text-zinc-900">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdocs
-          </p>
-
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
-            Merge PDF
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-zinc-600">
-            Combine multiple PDF files into one document directly
-            in your browser.
-          </p>
-        </div>
+        <ToolHeader title="Merge PDF">Combine multiple PDF files into one document directly in your browser.</ToolHeader>
 
         {/* Upload */}
-        <section className="mt-10 rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm">
+        <section className="mt-10 rounded-2xl border border-zinc-200 bg-white p-8">
           <label
             htmlFor="merge-pdf-files"
             className="mx-auto flex max-w-xl cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-zinc-300 px-6 py-12 text-center transition hover:border-blue-400 hover:bg-blue-50"
           >
-            <div className="text-4xl">📑</div>
+            <ToolIcon href="/merge-pdf" size="lg" />
 
             <h2 className="mt-4 text-lg font-semibold text-zinc-900">
               Select PDF files
             </h2>
 
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-zinc-600">
               Select two or more PDFs. You can change their order
               before merging.
             </p>
@@ -253,7 +242,7 @@ export default function MergePdfPage() {
                     PDFs to merge
                   </h2>
 
-                  <p className="mt-1 text-sm text-zinc-500">
+                  <p className="mt-1 text-sm text-zinc-600">
                     {pdfs.length} file{pdfs.length === 1 ? "" : "s"} •{" "}
                     {formatBytes(totalSize)}
                   </p>
@@ -276,16 +265,14 @@ export default function MergePdfPage() {
                     className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 sm:flex-row sm:items-center"
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-lg shadow-sm">
-                        📄
-                      </div>
+                      <ToolIcon href="/merge-pdf" />
 
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-zinc-900">
                           {item.file.name}
                         </p>
 
-                        <p className="mt-1 text-xs text-zinc-500">
+                        <p className="mt-1 text-xs text-zinc-600">
                           File {index + 1} •{" "}
                           {formatBytes(item.file.size)}
                         </p>
@@ -332,7 +319,7 @@ export default function MergePdfPage() {
                 type="button"
                 onClick={mergePdfs}
                 disabled={pdfs.length < 2 || isMerging}
-                className="mt-7 w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-lg transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
+                className="mt-7 w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-zinc-400"
               >
                 {isMerging
                   ? "Merging PDFs..."
@@ -344,9 +331,9 @@ export default function MergePdfPage() {
 
         {/* Result */}
         {mergedBlob && (
-          <section className="mt-8 rounded-3xl border border-green-200 bg-white p-8 shadow-sm">
+          <section className="mt-8 rounded-2xl border border-green-200 bg-white p-8">
             <div className="text-center">
-              <div className="text-4xl">✅</div>
+              <DoneIcon />
 
               <h2 className="mt-4 text-2xl font-bold text-zinc-900">
                 PDFs merged successfully
@@ -354,7 +341,7 @@ export default function MergePdfPage() {
 
               <div className="mx-auto mt-6 grid max-w-2xl gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl bg-zinc-50 p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">
                     Files
                   </p>
 
@@ -414,7 +401,7 @@ export default function MergePdfPage() {
               <button
                 type="button"
                 onClick={downloadMergedPdf}
-                className="mt-5 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white shadow-lg transition hover:bg-blue-700"
+                className="mt-5 rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white transition hover:bg-blue-700"
               >
                 Download Merged PDF
               </button>
@@ -429,8 +416,8 @@ export default function MergePdfPage() {
         )}
 
         {/* Privacy */}
-        <section className="mt-8 rounded-3xl border border-blue-100 bg-blue-50 p-8 text-center">
-          <div className="text-3xl">🔒</div>
+        <section className="mt-8 rounded-2xl border border-zinc-200 bg-white p-8 text-center">
+          
 
           <h3 className="mt-4 text-xl font-bold text-zinc-900">
             Your PDFs stay in your browser
