@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { SiteStructuredData } from "../components/SiteStructuredData";
 import { shareImage } from "../lib/toolMetadata";
 
 export const metadata: Metadata = {
-  title: "About – Free Online Document Tools",
+  title: { absolute: "About MakeUdocs – Developed by Kumili Upendra" },
   description:
-    "Learn about MakeUdocs, a free collection of browser-based document and photo tools for everyday file preparation.",
+    "MakeUdocs was designed and developed by Kumili Upendra. Learn who made these free browser-based document and photo tools, and what they do.",
   alternates: {
     canonical: "https://makeudocs.com/about",
   },
@@ -13,9 +15,9 @@ export const metadata: Metadata = {
     images: [shareImage],
     type: "website",
     url: "https://makeudocs.com/about",
-    title: "About MakeUdocs – Free Online Document Tools",
+    title: "About MakeUdocs – Developed by Kumili Upendra",
     description:
-      "Learn about MakeUdocs, a free collection of browser-based document and photo tools for everyday file preparation.",
+      "MakeUdocs was designed and developed by Kumili Upendra. Learn who made these free browser-based document and photo tools, and what they do.",
     siteName: "MakeUdocs",
   },
 };
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-zinc-50 text-zinc-900">
+      <SiteStructuredData />
       <header className="border-b border-zinc-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
           <Link href="/" className="text-2xl font-extrabold tracking-tight">
@@ -57,6 +60,25 @@ export default function AboutPage() {
             <InfoCard icon="🎓" title="Useful" text="Built with assignments, applications and everyday document tasks in mind." />
             <InfoCard icon="🔒" title="Privacy-minded" text="Our browser-based tools are designed to process files locally whenever possible." />
           </div>
+
+          <section id="developer" className="mt-10 flex scroll-mt-24 flex-col gap-6 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm sm:flex-row sm:items-center sm:gap-8">
+            <Image
+              src="/kumili-upendra.jpg"
+              alt="Kumili Upendra, developer of MakeUdocs"
+              width={640}
+              height={640}
+              unoptimized
+              className="h-36 w-36 shrink-0 rounded-2xl object-cover"
+            />
+            <div>
+              <h2 className="text-2xl font-bold text-zinc-950">Who developed MakeUdocs?</h2>
+              <p className="mt-3 leading-7 text-zinc-600">
+                MakeUdocs was designed and developed by{" "}
+                <strong className="font-semibold text-zinc-950">Kumili Upendra</strong>, an Electronics and
+                Communication Engineering (ECE) graduate from Sarabhavaram.
+              </p>
+            </div>
+          </section>
 
           <div className="mt-10 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm">
             <h2 className="text-2xl font-bold text-zinc-950">Our tools</h2>

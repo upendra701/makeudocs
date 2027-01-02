@@ -43,7 +43,13 @@ export function Footer() {
           {groups.map((group) => <LinkList key={group.name} {...group} />)}
           <LinkList name="MakeUdocs" items={siteLinks} />
         </div>
-        <p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500">© {new Date().getFullYear()} MakeUdocs</p>
+        <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-6 text-sm text-slate-500">
+          <span>© {new Date().getFullYear()} MakeUdocs</span>
+          <span>
+            Developed by{" "}
+            <Link href="/about#developer" className="font-medium text-slate-700 hover:text-blue-700">Kumili Upendra</Link>
+          </span>
+        </p>
       </div>
     </footer>
   );

@@ -7,7 +7,7 @@ const routes: { path: string; updated?: string }[] = [
   { path: "" },
   { path: "/tools" },
   ...availableTools.map((tool) => ({ path: tool.href, updated: tool.updated })),
-  { path: "/about" },
+  { path: "/about", updated: "2027-01-02" },
   { path: "/contact" },
   { path: "/report-issue" },
   { path: "/privacy" },
