@@ -10,12 +10,15 @@ import {
 
 type CompressionOption = "best" | "500" | "200" | "100";
 
+type BorderOption = "none" | "white" | "black";
+
 type PhotoSize = {
   id: string;
   label: string;
   widthMm: number;
   heightMm: number;
-  ratio: number;
+  widthPx: number;
+  heightPx: number;
 };
 
 const PHOTO_SIZES: PhotoSize[] = [
@@ -24,20 +27,93 @@ const PHOTO_SIZES: PhotoSize[] = [
     label: "India Passport",
     widthMm: 35,
     heightMm: 45,
-    ratio: 35 / 45,
+    widthPx: 413,
+    heightPx: 531,
   },
   {
     id: "square",
     label: "2 × 2 inch",
     widthMm: 51,
     heightMm: 51,
-    ratio: 1,
+    widthPx: 600,
+    heightPx: 600,
   },
 ];
 
 const PREVIEW_WIDTH = 350;
-const PREVIEW_HEIGHT = 450;
+const MAX_ZOOM = 3;
+const PRINT_DPI = 300;
 
+const BORDER_OPTIONS: {
+  id: BorderOption;
+  label: string;
+  swatch: string;
+}[] = [
+  { id: "none", label: "No border", swatch: "bg-sky-200" },
+  {
+    id: "white",
+    label: "White border",
+    swatch: "border-[5px] border-white bg-sky-200 ring-1 ring-zinc-400",
+  },
+  {
+    id: "black",
+    label: "Black line",
+    swatch: "border-2 border-black bg-sky-200",
+  },
+];
+
+const mmToPx = (mm: number) => Math.round((mm / 25.4) * PRINT_DPI);
+
+/*
+ * The border is drawn inside the photo edges, so the final photo keeps its
+ * exact size. The white border gets a thin grey edge to show where to cut.
+ */
+function drawBorder(
+  context: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  border: BorderOption
+) {
+  const frame = (color: string, size: number) => {
+    context.fillStyle = color;
+    context.fillRect(0, 0, width, size);
+    context.fillRect(0, height - size, width, size);
+    context.fillRect(0, 0, size, height);
+    context.fillRect(width - size, 0, size, height);
+  };
+
+  if (border === "white") {
+    frame("#ffffff", mmToPx(2));
+    frame("#a1a1aa", 2);
+  } else if (border === "black") {
+    frame("#000000", mmToPx(0.5));
+  }
+}
+
+/*
+ * Browsers save canvas JPEGs without a print size. Write 300 DPI into the
+ * JFIF header so the photo prints at its real size in millimetres.
+ */
+async function withPrintDpi(blob: Blob): Promise<Blob> {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+
+  const hasJfifHeader =
+    bytes.length > 18 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff &&
+    bytes[3] === 0xe0 &&
+    String.fromCharCode(...bytes.subarray(6, 10)) === "JFIF";
+
+  if (!hasJfifHeader) return blob;
+
+  const view = new DataView(bytes.buffer);
+  view.setUint8(13, 1); // Density unit: dots per inch.
+  view.setUint16(14, PRINT_DPI);
+  view.setUint16(16, PRINT_DPI);
+
+  return new Blob([bytes], { type: "image/jpeg" });
+}
 
 function AdjustmentSlider({
   label,
@@ -82,6 +158,7 @@ function AdjustmentSlider({
 export default function PassportPhotoPage() {
   const imageRef = useRef<HTMLImageElement | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const latestFileRef = useRef(0);
   const dragRef = useRef({
     active: false,
     startX: 0,
@@ -96,11 +173,14 @@ export default function PassportPhotoPage() {
   const [selectedSizeId, setSelectedSizeId] = useState("india");
   const [zoom, setZoom] = useState(1);
   const [previewWidth, setPreviewWidth] = useState(PREVIEW_WIDTH);
+  // Offset from the centre, as a fraction of the preview width at 1× zoom.
+  // This keeps the same spot in view when the zoom or screen size changes.
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [imageLoaded, setImageLoaded] = useState(false);
   const [error, setError] = useState("");
   const [compressionOption, setCompressionOption] = useState<CompressionOption>("best");
   const [isPreparingDownload, setIsPreparingDownload] = useState(false);
+  const [border, setBorder] = useState<BorderOption>("none");
   const [brightness, setBrightness] = useState(0);
   const [contrast, setContrast] = useState(0);
   const [saturation, setSaturation] = useState(0);
@@ -110,7 +190,7 @@ export default function PassportPhotoPage() {
     PHOTO_SIZES.find((size) => size.id === selectedSizeId) ??
     PHOTO_SIZES[0];
 
-  const previewAspectRatio = selectedSize.ratio;
+  const previewAspectRatio = selectedSize.widthPx / selectedSize.heightPx;
 
   const previewHeight = previewWidth / previewAspectRatio;
 
@@ -141,31 +221,46 @@ export default function PassportPhotoPage() {
     setPosition({ x: 0, y: 0 });
   };
 
-  const handleFileChange = (
+  const handleFileChange = async (
     event: ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
 
+    event.target.value = "";
+
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-      setError("Please select a JPG, JPEG, or PNG image.");
+    const requestId = ++latestFileRef.current;
+    const nextUrl = URL.createObjectURL(file);
+
+    // Check that the browser can open the photo before replacing the current one.
+    try {
+      const probe = new Image();
+      probe.src = nextUrl;
+      await probe.decode();
+    } catch {
+      URL.revokeObjectURL(nextUrl);
+
+      if (requestId === latestFileRef.current) {
+        setError(
+          "This photo could not be opened. Please choose a JPG or PNG photo. iPhone HEIC photos need to be saved as JPG first."
+        );
+      }
+
       return;
     }
 
-    if (imageUrl) {
-      URL.revokeObjectURL(imageUrl);
+    if (requestId !== latestFileRef.current) {
+      URL.revokeObjectURL(nextUrl);
+      return;
     }
-
-    const nextUrl = URL.createObjectURL(file);
 
     setImageUrl(nextUrl);
     setFileName(file.name);
     setImageLoaded(false);
     setError("");
     resetPosition();
-
-    event.target.value = "";
+    resetAdjustments();
   };
 
   const getCoverScale = () => {
@@ -310,51 +405,62 @@ export default function PassportPhotoPage() {
     const drawWidth = image.naturalWidth * scale;
     const drawHeight = image.naturalHeight * scale;
 
-    const centeredX = (previewWidth - drawWidth) / 2;
-    const centeredY = (previewHeight - drawHeight) / 2;
+    // Never let the photo move far enough to leave an empty gap.
+    const maxX = Math.max(0, (drawWidth - previewWidth) / 2);
+    const maxY = Math.max(0, (drawHeight - previewHeight) / 2);
+    const unit = previewWidth * zoom;
+    const offsetX = Math.max(-maxX, Math.min(maxX, position.x * unit));
+    const offsetY = Math.max(-maxY, Math.min(maxY, position.y * unit));
 
     return {
       drawWidth,
       drawHeight,
-      x: centeredX + position.x,
-      y: centeredY + position.y,
+      maxX,
+      maxY,
+      offsetX,
+      offsetY,
+      x: (previewWidth - drawWidth) / 2 + offsetX,
+      y: (previewHeight - drawHeight) / 2 + offsetY,
     };
+  };
+
+  // The preview and the download share this, so they always match.
+  const renderCrop = (canvas: HTMLCanvasElement) => {
+    const image = imageRef.current;
+    const values = getDrawValues();
+    const context = canvas.getContext("2d");
+
+    if (!image || !values || !context) return false;
+
+    const { widthPx, heightPx } = selectedSize;
+
+    canvas.width = widthPx;
+    canvas.height = heightPx;
+
+    const scaleX = widthPx / previewWidth;
+    const scaleY = heightPx / previewHeight;
+
+    context.imageSmoothingQuality = "high";
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, widthPx, heightPx);
+    context.drawImage(
+      image,
+      values.x * scaleX,
+      values.y * scaleY,
+      values.drawWidth * scaleX,
+      values.drawHeight * scaleY
+    );
+
+    applyPixelAdjustments(context, widthPx, heightPx);
+    drawBorder(context, widthPx, heightPx, border);
+
+    return true;
   };
 
   const redrawPreview = () => {
     const canvas = previewCanvasRef.current;
-    const image = imageRef.current;
 
-    if (!canvas || !image || !imageLoaded) return;
-
-    const context = canvas.getContext("2d");
-
-    if (!context) return;
-
-    canvas.width = Math.round(previewWidth);
-    canvas.height = Math.round(previewHeight);
-
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-
-    const values = getDrawValues();
-
-    if (!values) return;
-
-    context.drawImage(
-      image,
-      values.x,
-      values.y,
-      values.drawWidth,
-      values.drawHeight
-    );
-
-    applyPixelAdjustments(
-      context,
-      canvas.width,
-      canvas.height
-    );
+    if (canvas && imageLoaded) renderCrop(canvas);
   };
 
   useEffect(() => {
@@ -371,6 +477,7 @@ export default function PassportPhotoPage() {
     contrast,
     saturation,
     sharpness,
+    border,
   ]);
 
   const handleImageLoad = () => {
@@ -380,7 +487,9 @@ export default function PassportPhotoPage() {
   const startDragging = (
     event: ReactPointerEvent<HTMLDivElement>
   ) => {
-    if (!imageLoaded) return;
+    const values = getDrawValues();
+
+    if (!imageLoaded || !values) return;
 
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -389,8 +498,8 @@ export default function PassportPhotoPage() {
       active: true,
       startX: event.clientX,
       startY: event.clientY,
-      originX: position.x,
-      originY: position.y,
+      originX: values.offsetX,
+      originY: values.offsetY,
       pointerId: event.pointerId,
     };
   };
@@ -417,9 +526,15 @@ export default function PassportPhotoPage() {
       event.clientY -
       dragRef.current.startY;
 
+    const values = getDrawValues();
+
+    if (!values) return;
+
+    const unit = previewWidth * zoom;
+
     setPosition({
-      x: nextX,
-      y: nextY,
+      x: Math.max(-values.maxX, Math.min(values.maxX, nextX)) / unit,
+      y: Math.max(-values.maxY, Math.min(values.maxY, nextY)) / unit,
     });
   };
 
@@ -434,71 +549,20 @@ export default function PassportPhotoPage() {
     dragRef.current.pointerId = null;
   };
 
-  const renderCurrentCropToCanvas = (
-    width: number,
-    height: number,
+  const canvasToJpeg = (
+    canvas: HTMLCanvasElement,
     quality: number
-  ): Promise<Blob> => {
-    return new Promise((resolve, reject) => {
-      const image = imageRef.current;
-
-      if (!image || !imageLoaded) {
-        reject(new Error("Please upload a photo first."));
-        return;
-      }
-
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-
-      const context = canvas.getContext("2d");
-
-      if (!context) {
-        reject(new Error("Unable to create the photo canvas."));
-        return;
-      }
-
-      context.fillStyle = "#ffffff";
-      context.fillRect(0, 0, width, height);
-
-      const values = getDrawValues();
-
-      if (!values) {
-        reject(new Error("Unable to prepare the photo crop."));
-        return;
-      }
-
-      const scaleX = width / previewWidth;
-      const scaleY = height / previewHeight;
-
-      context.drawImage(
-        image,
-        values.x * scaleX,
-        values.y * scaleY,
-        values.drawWidth * scaleX,
-        values.drawHeight * scaleY
-      );
-
-      applyPixelAdjustments(
-        context,
-        canvas.width,
-        canvas.height
-      );
-
+  ): Promise<Blob> =>
+    new Promise((resolve, reject) => {
       canvas.toBlob(
-        (blob) => {
-          if (!blob) {
-            reject(new Error("Unable to create the JPEG photo."));
-            return;
-          }
-
-          resolve(blob);
-        },
+        (blob) =>
+          blob
+            ? resolve(blob)
+            : reject(new Error("Unable to create the JPEG photo.")),
         "image/jpeg",
         quality
       );
     });
-  };
 
   const getCompressionTarget = () => {
     if (compressionOption === "500") return 500 * 1024;
@@ -509,31 +573,16 @@ export default function PassportPhotoPage() {
   };
 
   const createCompressedPhoto = async (): Promise<Blob> => {
-    /*
-     * The downloadable photo is rendered at a print-friendly
-     * 300 DPI equivalent for the selected physical size.
-     *
-     * 35 × 45 mm ≈ 413 × 531 px
-     * 51 × 51 mm ≈ 602 × 602 px
-     */
-    const outputWidth = Math.max(
-      1,
-      Math.round((selectedSize.widthMm / 25.4) * 300)
-    );
+    const canvas = document.createElement("canvas");
 
-    const outputHeight = Math.max(
-      1,
-      Math.round((selectedSize.heightMm / 25.4) * 300)
-    );
+    if (!renderCrop(canvas)) {
+      throw new Error("Unable to prepare the photo crop.");
+    }
 
     const targetBytes = getCompressionTarget();
 
     if (!targetBytes) {
-      return renderCurrentCropToCanvas(
-        outputWidth,
-        outputHeight,
-        0.92
-      );
+      return canvasToJpeg(canvas, 0.92);
     }
 
     /*
@@ -547,11 +596,7 @@ export default function PassportPhotoPage() {
     for (let attempt = 0; attempt < 9; attempt++) {
       const quality = (low + high) / 2;
 
-      const blob = await renderCurrentCropToCanvas(
-        outputWidth,
-        outputHeight,
-        quality
-      );
+      const blob = await canvasToJpeg(canvas, quality);
 
       if (blob.size <= targetBytes) {
         bestUnderTarget = blob;
@@ -570,11 +615,7 @@ export default function PassportPhotoPage() {
      * return the smallest practical JPEG we can create and report
      * the actual result to the user.
      */
-    return renderCurrentCropToCanvas(
-      outputWidth,
-      outputHeight,
-      0.05
-    );
+    return canvasToJpeg(canvas, 0.05);
   };
 
   const downloadPhoto = async () => {
@@ -587,7 +628,7 @@ export default function PassportPhotoPage() {
     setError("");
 
     try {
-      const blob = await createCompressedPhoto();
+      const blob = await withPrintDpi(await createCompressedPhoto());
 
       const targetBytes = getCompressionTarget();
 
@@ -652,8 +693,8 @@ export default function PassportPhotoPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-zinc-600">
-            Crop and resize your photo into a passport-style
-            photo directly in your browser.
+            Crop your photo to passport size, add a white border and
+            download it for printing or online forms.
           </p>
         </div>
 
@@ -718,14 +759,11 @@ export default function PassportPhotoPage() {
 
                 <div className="mt-6 flex w-full justify-center overflow-hidden rounded-2xl bg-zinc-100 p-2 sm:overflow-auto sm:p-6">
                   <div
-                    className="relative max-w-full select-none overflow-hidden rounded-xl bg-white shadow-lg"
+                    className="relative max-w-full cursor-grab select-none active:cursor-grabbing overflow-hidden bg-white shadow-lg"
                     style={{
                       width: previewWidth,
                       height: previewHeight,
                       touchAction: "none",
-                      cursor: dragRef.current.active
-                        ? "grabbing"
-                        : "grab",
                     }}
                     onPointerDown={startDragging}
                     onPointerMove={handleDragging}
@@ -737,34 +775,19 @@ export default function PassportPhotoPage() {
                       src={imageUrl}
                       alt="Uploaded passport photo"
                       onLoad={handleImageLoad}
-                      draggable={false}
-                      className="pointer-events-none absolute max-w-none opacity-0"
-                      style={(() => {
-                        const values = getDrawValues();
-
-                        return values
-                          ? {
-                              width: values.drawWidth,
-                              height: values.drawHeight,
-                              left: values.x,
-                              top: values.y,
-                            }
-                          : {
-                              visibility: "hidden",
-                            };
-                      })()}
+                      className="hidden"
                     />
-
-                    {/* Crop guide */}
-                    <div className="pointer-events-none absolute inset-0 border-2 border-white/80 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.2)]" />
-
-                    <div className="pointer-events-none absolute inset-x-5 top-1/2 h-px bg-white/40" />
-                    <div className="pointer-events-none absolute inset-y-5 left-1/2 w-px bg-white/40" />
 
                     <canvas
                       ref={previewCanvasRef}
                       className="pointer-events-none absolute inset-0 h-full w-full"
                     />
+
+                    {/* Crop guide */}
+                    <div className="pointer-events-none absolute inset-0 border-2 border-white/80 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.2)]" />
+
+                    <div className="pointer-events-none absolute inset-x-5 top-1/2 h-px bg-white/70 shadow-[0_0_2px_rgba(0,0,0,0.7)]" />
+                    <div className="pointer-events-none absolute inset-y-5 left-1/2 w-px bg-white/70 shadow-[0_0_2px_rgba(0,0,0,0.7)]" />
                   </div>
                 </div>
               </div>
@@ -833,7 +856,7 @@ export default function PassportPhotoPage() {
                   <input
                     type="range"
                     min="1"
-                    max="3"
+                    max={MAX_ZOOM}
                     step="0.01"
                     value={zoom}
                     onChange={(event) =>
@@ -844,8 +867,43 @@ export default function PassportPhotoPage() {
 
                   <div className="mt-1 flex justify-between text-xs text-zinc-400">
                     <span>1×</span>
-                    <span>3×</span>
+                    <span>{MAX_ZOOM}×</span>
                   </div>
+                </div>
+
+                <div className="mt-7">
+                  <p className="text-sm font-semibold text-zinc-700">
+                    Photo border
+                  </p>
+
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {BORDER_OPTIONS.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => setBorder(option.id)}
+                        aria-pressed={border === option.id}
+                        disabled={isPreparingDownload}
+                        className={`flex flex-col items-center gap-2 rounded-2xl border px-2 py-3 text-xs font-semibold text-zinc-900 transition ${
+                          border === option.id
+                            ? "border-blue-500 bg-blue-50 ring-2 ring-blue-100"
+                            : "border-zinc-200 bg-white hover:border-blue-300 hover:bg-zinc-50"
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-11 w-9 ${option.swatch}`}
+                        />
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="mt-2 text-xs leading-5 text-zinc-500">
+                    A border is for printed photos. For online
+                    applications, choose No border unless the form
+                    asks for one.
+                  </p>
                 </div>
 
                 <div className="mt-7">
@@ -963,7 +1021,7 @@ export default function PassportPhotoPage() {
 
                   <p className="mt-1 text-sm text-zinc-500">
                     {selectedSize.widthMm} × {selectedSize.heightMm} mm
-                    · JPEG
+                    · {selectedSize.widthPx} × {selectedSize.heightPx} px · JPEG
                   </p>
                 </div>
 
