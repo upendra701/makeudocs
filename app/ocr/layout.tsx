@@ -3,19 +3,19 @@ import ToolSeoContent from "../components/ToolSeoContent";
 import { createToolMetadata } from "../lib/toolMetadata";
 
 export const metadata = createToolMetadata({
-  title: "OCR – Extract Text from Images Free",
-  description: "Extract editable text from photos and scanned images online for free. Text recognition runs directly in your browser, with no sign-up.",
+  title: "Image to Text Converter (OCR) – Free Online",
+  description: "Convert an image to text online for free. Copy the words from a photo, scan or card in English, Telugu or Hindi, right in your browser. No sign-up.",
   path: "/ocr",
 });
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <BreadcrumbStructuredData items={[{ name: "MakeUdocs", url: "https://makeudocs.com/" }, { name: "OCR", url: "https://makeudocs.com/ocr" }]} />
+      <BreadcrumbStructuredData items={[{ name: "MakeUdocs", url: "https://makeudocs.com/" }, { name: "Image to Text (OCR)", url: "https://makeudocs.com/ocr" }]} />
       {children}
       <div className="mx-auto max-w-5xl px-6 pb-12">
         <ToolSeoContent
-          intro="OCR (optical character recognition) reads the words in a photo or scanned image and turns them into text you can copy and edit. Use it for printed notes, letters, notices or screenshots so that you do not have to type them again."
+          intro="This image to text converter uses OCR (optical character recognition). It reads the words in a photo or scanned image and turns them into text you can copy and edit. Use it for printed notes, letters, notices or screenshots so that you do not have to type them again."
           benefits={[
             "Read English, Telugu and English, or Hindi and English together.",
             "Cards and pages in photos are found, straightened and cleaned up first.",

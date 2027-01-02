@@ -31,7 +31,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
             "Click Download Excel and open the workbook.",
           ]}
           faq={[
-            { question: "Does it work with a scanned PDF?", answer: "No. A scan is a picture, so it has no text to read. You can save the page as an image with PDF to Images and use the OCR tool to get its text, but the table columns may need to be rebuilt." },
+            { question: "Does it work with a scanned PDF?", answer: "No. A scan is a picture, so it has no text to read. You can save the page as an image with PDF to Images and use Image to Text (OCR) to get its text, but the table columns may need to be rebuilt." },
             { question: "Why are some lines missing?", answer: "The tool keeps lines that match the main table's columns. Titles, notes and lines with a different layout can be left out, so compare the preview with your PDF." },
             { question: "Why do my totals show 0 in Excel?", answer: "Values are saved as text. Select the cells and use Excel's Convert to Number option, or Text to Columns, before you add them up." },
             { question: "Are formulas and colours kept?", answer: "No. A PDF contains only the visible values, not the formulas behind them. Colours and borders are not copied either." },
@@ -39,7 +39,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
           ]}
           related={[
             { name: "PDF to Word", href: "/pdf-to-word" },
-            { name: "OCR", href: "/ocr" },
+            { name: "Image to Text (OCR)", href: "/ocr" },
             { name: "PDF to Images", href: "/pdf-to-images" },
             { name: "Split PDF", href: "/split-pdf" },
           ]}

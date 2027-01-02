@@ -5,13 +5,15 @@ import { SiteStructuredData } from "./components/SiteStructuredData";
 import { ToolIcon } from "./components/ToolIcon";
 import { ToolSearch } from "./components/ToolSearch";
 import { menuGroups, tools } from "./data/tools";
+import { shareImage } from "./lib/toolMetadata";
 
 export const metadata: Metadata = {
-  title: "Free Online PDF & Document Tools",
+  title: { absolute: "MakeUdocs – Free Online PDF & Document Tools" },
   description:
     "Free online tools for Word to PDF, images to PDF, PDF merging and compression, PDF to images, and passport-size photos. No sign-up required.",
   alternates: { canonical: "https://makeudocs.com/" },
   openGraph: {
+    images: [shareImage],
     type: "website",
     url: "https://makeudocs.com/",
     title: "Free Online PDF & Document Tools | MakeUdocs",
@@ -20,7 +22,8 @@ export const metadata: Metadata = {
     siteName: "MakeUdocs",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [shareImage.url],
     title: "Free Online PDF & Document Tools | MakeUdocs",
     description: "Free browser-based tools for Word to PDF, Image to PDF, PDF tools and passport-size photos.",
   },
@@ -136,25 +139,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <footer className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div>
-              <Link href="/" className="text-xl font-bold tracking-tight text-slate-950">Make<span className="text-blue-600">Udocs</span></Link>
-              <p className="mt-2 text-sm text-slate-600">Document and photo tools for students and everyone else.</p>
-            </div>
-            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-700">
-              <Link href="/tools" className="hover:text-blue-700">All tools</Link>
-              <Link href="/about" className="hover:text-blue-700">About</Link>
-              <Link href="/contact" className="hover:text-blue-700">Contact</Link>
-              <Link href="/report-issue" className="hover:text-blue-700">Report an issue</Link>
-              <Link href="/privacy" className="hover:text-blue-700">Privacy</Link>
-              <Link href="/terms" className="hover:text-blue-700">Terms</Link>
-              <a href="mailto:support@makeudocs.com" className="hover:text-blue-700">support@makeudocs.com</a>
-            </nav>
-          </div>
-          <p className="mt-8 border-t border-slate-200 pt-6 text-sm text-slate-500">© {new Date().getFullYear()} MakeUdocs</p>
-        </footer>
       </main>
     </>
   );

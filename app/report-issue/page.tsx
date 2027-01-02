@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Report an Issue – MakeUdocs",
+  title: "Report an Issue",
   description:
     "Report a problem with a MakeUdocs document or photo tool and send details to our support team.",
   alternates: {

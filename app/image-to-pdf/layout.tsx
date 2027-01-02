@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BreadcrumbStructuredData } from "../components/BreadcrumbStructuredData";
 import ToolSeoContent from "../components/ToolSeoContent";
+import { shareImage } from "../lib/toolMetadata";
 
 export const metadata: Metadata = {
   title: "Image to PDF Converter – Convert JPG & PNG to PDF",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     canonical: "https://makeudocs.com/image-to-pdf",
   },
   openGraph: {
+    images: [shareImage],
     type: "website",
     url: "https://makeudocs.com/image-to-pdf",
     siteName: "MakeUdocs",
@@ -18,7 +20,8 @@ export const metadata: Metadata = {
       "Convert JPG and PNG images to PDF online for free. Crop, rotate, arrange and create your PDF directly in your browser.",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [shareImage.url],
     title: "Image to PDF Converter – Convert JPG & PNG to PDF",
     description:
       "Convert JPG and PNG images to PDF online for free with MakeUdocs. Upload multiple images, crop and rotate them, arrange pages, and create a PDF directly in your browser.",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy – MakeUdocs",
+  title: "Privacy Policy",
   description:
     "Read the MakeUdocs privacy policy covering files, support messages, technical information, cookies and third-party services.",
   alternates: {

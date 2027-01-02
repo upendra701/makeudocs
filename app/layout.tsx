@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { shareImage } from "./lib/toolMetadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,6 +57,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
+    images: [shareImage],
     type: "website",
     url: "https://makeudocs.com",
     siteName: "MakeUdocs",
@@ -64,7 +67,8 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [shareImage.url],
     title: "MakeUdocs – Free Online Document Tools",
     description:
       "Simple tools for PDF conversion, compression, merging, PDF images and passport-style photos.",
@@ -83,6 +87,7 @@ export default function RootLayout({
       >
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

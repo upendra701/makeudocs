@@ -9,6 +9,9 @@ const routes: { path: string; updated?: string }[] = [
   ...availableTools.map((tool) => ({ path: tool.href, updated: tool.updated })),
   { path: "/about" },
   { path: "/contact" },
+  { path: "/report-issue" },
+  { path: "/privacy" },
+  { path: "/terms" },
 ];
 
 export function GET() {

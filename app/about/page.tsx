@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { shareImage } from "../lib/toolMetadata";
 
 export const metadata: Metadata = {
-  title: "About MakeUdocs – Free Online Document Tools",
+  title: "About – Free Online Document Tools",
   description:
     "Learn about MakeUdocs, a free collection of browser-based document and photo tools for everyday file preparation.",
   alternates: {
     canonical: "https://makeudocs.com/about",
   },
   openGraph: {
+    images: [shareImage],
     type: "website",
     url: "https://makeudocs.com/about",
     title: "About MakeUdocs – Free Online Document Tools",

@@ -26,7 +26,7 @@ export const tools: Tool[] = [
   { name: "JPG to PNG", description: "Convert JPG images to PNG format with optional background removal and manual erase/restore tools.", href: "/jpg-to-png", keywords: "jpeg remove background transparent convert", category: "Image Tools", status: "available" },
   { name: "PNG to JPG", description: "Convert PNG images to JPG with background color and quality controls.", href: "/png-to-jpg", keywords: "jpeg convert", category: "Image Tools", status: "available" },
   { name: "Image Compressor", description: "Reduce image file size, resize images, and choose JPG, WebP, or PNG output.", href: "/compress-image", keywords: "reduce shrink smaller size kb photo jpg png resize", category: "Image Tools", status: "available" },
-  { name: "OCR", description: "Extract editable text from images and scanned documents in your browser.", href: "/ocr", keywords: "image to text scan read extract copy telugu hindi", category: "AI Tools", status: "available", updated: "2027-01-02" },
+  { name: "Image to Text (OCR)", description: "Copy text out of photos and scans in English, Telugu or Hindi.", href: "/ocr", keywords: "photo picture scan read extract copy telugu hindi", category: "AI Tools", status: "available", updated: "2027-01-02" },
   { name: "PDF to PowerPoint", description: "Convert PDF content into presentation slides.", href: "/pdf-to-ppt", keywords: "pptx slides presentation", category: "Convert", status: "available" },
   { name: "Chat with PDF", description: "Ask questions and get answers from your documents.", href: "/chat-pdf", category: "AI Tools", status: "coming-soon" },
   { name: "AI PDF Summarizer", description: "Create clear summaries from long documents.", href: "/ai-pdf-summarizer", category: "AI Tools", status: "coming-soon" },
@@ -41,7 +41,7 @@ export const comingSoonTools = tools.filter((tool) => tool.status === "coming-so
 export const menuGroups = {
   "PDF tools": ["Merge PDF", "Split PDF", "Compress PDF", "Rotate PDF"],
   Convert: ["Image to PDF", "Word to PDF", "PDF to Word", "PDF to Excel", "PDF to PowerPoint", "PDF to Images"],
-  "Photos and images": ["Passport Photo Maker", "Image Compressor", "JPG to PNG", "PNG to JPG", "OCR"],
+  "Photos and images": ["Passport Photo Maker", "Image Compressor", "JPG to PNG", "PNG to JPG", "Image to Text (OCR)"],
 };
 
 /** Available tools that match every word, with name matches first. */

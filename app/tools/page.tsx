@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolIcon } from "../components/ToolIcon";
 import { availableTools, comingSoonTools, type ToolCategory } from "../data/tools";
+import { shareImage } from "../lib/toolMetadata";
 
 export const metadata: Metadata = {
   title: "All Tools – Free PDF, Document & Image Tools",
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     "Explore free MakeUdocs tools for PDF conversion, document preparation, image processing and more. Browser-first tools with no sign-up required.",
   alternates: { canonical: "https://makeudocs.com/tools" },
   openGraph: {
+    images: [shareImage],
     type: "website",
     url: "https://makeudocs.com/tools",
     title: "All Tools – Free PDF, Document & Image Tools | MakeUdocs",
@@ -127,13 +129,6 @@ export default function ToolsPage() {
           </div>
         </div>
       </section>
-
-      <footer className="border-t border-zinc-100 bg-white px-6 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="font-extrabold text-zinc-900">Make<span className="text-blue-600">Udocs</span></Link>
-          <div className="flex gap-4"><Link href="/about" className="hover:text-blue-600">About</Link><Link href="/contact" className="hover:text-blue-600">Contact</Link><Link href="/privacy" className="hover:text-blue-600">Privacy</Link></div>
-        </div>
-      </footer>
     </main>
   );
 }
