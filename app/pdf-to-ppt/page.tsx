@@ -29,7 +29,11 @@ const loadPptxGen = async () => {
       return;
     }
     const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs/dist/pptxgen.bundle.js";
+    // Keep the exact version and hash together, so the browser only runs the
+    // file this page was tested with.
+    script.src = "https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js";
+    script.integrity = "sha384-qb0Xhi7LLYpvW1HCK6oMrmDLSY9sy7vwm6ZlV6KjtrlL9yg30+YN4neTwnmX+Kp8";
+    script.crossOrigin = "anonymous";
     script.async = true;
     script.dataset.makeudocsPptxgen = "true";
     script.onload = () => resolve();

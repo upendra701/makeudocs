@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HeroArt } from "./components/HeroArt";
 import { SiteStructuredData } from "./components/SiteStructuredData";
+import { ToolIcon } from "./components/ToolIcon";
+import { ToolSearch } from "./components/ToolSearch";
+import { menuGroups, tools } from "./data/tools";
 
 export const metadata: Metadata = {
   title: "Free Online PDF & Document Tools",
@@ -22,123 +26,136 @@ export const metadata: Metadata = {
   },
 };
 
-const tools = [
-  { icon: "📷", title: "Image to PDF", description: "Convert JPG, PNG and images to PDF", href: "/image-to-pdf", iconBg: "bg-blue-100", featured: true },
-  { icon: "📄", title: "Word to PDF", description: "Convert DOCX files to PDF", href: "/word-to-pdf", iconBg: "bg-sky-100" },
-  { icon: "🖼️", title: "PDF to Images", description: "Extract pages from PDF as images", href: "/pdf-to-images", iconBg: "bg-purple-100" },
-  { icon: "🗜️", title: "Compress PDF", description: "Reduce PDF file size with high quality", href: "/compress-pdf", iconBg: "bg-emerald-100" },
-  { icon: "📑", title: "Merge PDF", description: "Combine multiple PDFs into one", href: "/merge-pdf", iconBg: "bg-orange-100" },
-  { icon: "🪪", title: "Passport Photo Maker", description: "Crop, add a border and make a print sheet", href: "/passport-photo", iconBg: "bg-pink-100" },
-  { icon: "✂️", title: "Split PDF", description: "Pick pages or ranges to extract", href: "/split-pdf", iconBg: "bg-amber-100" },
-  { icon: "🔄", title: "Rotate PDF", description: "Turn PDF pages the right way up", href: "/rotate-pdf", iconBg: "bg-teal-100" },
-  { icon: "📝", title: "PDF to Word", description: "Edit PDF text in Word", href: "/pdf-to-word", iconBg: "bg-sky-100" },
-  { icon: "📊", title: "PDF to Excel", description: "Extract PDF tables into Excel", href: "/pdf-to-excel", iconBg: "bg-emerald-100" },
-  { icon: "📽️", title: "PDF to PowerPoint", description: "Turn PDF pages into slides", href: "/pdf-to-ppt", iconBg: "bg-orange-100" },
-  { icon: "🎨", title: "JPG to PNG", description: "Convert and remove backgrounds", href: "/jpg-to-png", iconBg: "bg-purple-100" },
-  { icon: "🌄", title: "PNG to JPG", description: "Convert PNG images to JPG", href: "/png-to-jpg", iconBg: "bg-blue-100" },
-  { icon: "📉", title: "Image Compressor", description: "Reduce photo size for forms and email", href: "/compress-image", iconBg: "bg-teal-100" },
-  { icon: "🔍", title: "OCR", description: "Extract text from images", href: "/ocr", iconBg: "bg-amber-100" },
+const jobs = [
+  { title: "Turn assignment photos into one PDF", detail: "Add your page photos, put them in order and download.", href: "/image-to-pdf" },
+  { title: "Make a PDF small enough to upload", detail: "Reduce the file size and keep the text readable.", href: "/compress-pdf" },
+  { title: "Print passport photos at home", detail: "Crop to size and get a 4 × 6 inch sheet.", href: "/passport-photo" },
+  { title: "Edit a PDF in Word", detail: "Get a Word file with text you can change.", href: "/pdf-to-word" },
 ];
+
+const shortDescriptions: Record<string, string> = {
+  "/image-to-pdf": "JPG and PNG photos into one PDF",
+  "/word-to-pdf": "DOCX files into PDF",
+  "/pdf-to-images": "Save each page as a picture",
+  "/compress-pdf": "Reduce the file size",
+  "/merge-pdf": "Join several PDFs into one",
+  "/split-pdf": "Take out the pages you need",
+  "/rotate-pdf": "Turn pages the right way up",
+  "/passport-photo": "Crop, add a border and make a print sheet",
+  "/pdf-to-word": "Get text you can edit",
+  "/pdf-to-excel": "Move tables into a spreadsheet",
+  "/pdf-to-ppt": "Turn each page into a slide",
+  "/jpg-to-png": "Convert and remove backgrounds",
+  "/png-to-jpg": "Convert for forms and email",
+  "/compress-image": "Shrink photos for forms and email",
+  "/ocr": "Copy text from a photo or scan",
+};
+
+const groups = Object.entries(menuGroups).map(([name, toolNames]) => ({
+  name,
+  items: toolNames.flatMap((toolName) => tools.find((tool) => tool.name === toolName) ?? []),
+}));
 
 export default function Home() {
   return (
     <>
       <SiteStructuredData />
-      <main className="min-h-screen bg-white text-zinc-900">
-        <section className="relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-blue-50/20 to-white px-6 pb-10 pt-12">
-          <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-blue-100/40 blur-3xl" />
-          <div className="relative mx-auto max-w-5xl text-center">
-            <p className="text-sm font-extrabold uppercase tracking-[0.22em] text-blue-600">Simple Document Tools</p>
-            <h1 className="mt-4 text-5xl font-extrabold leading-[1.02] tracking-tight text-zinc-950 sm:text-6xl">Make your documents <span className="block text-blue-600">submission ready.</span></h1>
-            <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-zinc-600 sm:text-lg">Convert, edit, compress, merge and prepare your documents and photos — directly in your browser.</p>
-            <div className="mx-auto mt-7 grid max-w-3xl gap-3 sm:grid-cols-3">
-              <TrustCard icon="🛡️" title="100% Free" description="Always free, forever" color="text-emerald-600" />
-              <TrustCard icon="🔒" title="Private" description="Your files stay on your device" color="text-blue-600" />
-              <TrustCard icon="🛡️" title="Secure" description="No uploads, completely safe" color="text-blue-600" />
+      <main className="bg-white text-slate-900">
+        <section className="bg-blue-50">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:pb-20">
+            <div>
+              <h1 className="text-[2.5rem] font-bold leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-[3.35rem]">
+                Make your documents <span className="block text-blue-600">submission ready.</span>
+              </h1>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-700">
+                Free PDF and photo tools for assignments, applications and forms. No sign-up, and your files stay on your device.
+              </p>
+              <div className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
+                <div className="flex-1">
+                  <ToolSearch />
+                </div>
+                <a href="#tools" className="flex h-14 items-center justify-center rounded-xl bg-blue-600 px-6 font-semibold text-white transition-colors hover:bg-blue-700">
+                  Choose a tool
+                </a>
+              </div>
+            </div>
+            <HeroArt />
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 pt-14 sm:px-6 sm:pt-20">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">What do you need to do?</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+            {jobs.map((job) => (
+              <li key={job.href}>
+                <Link href={job.href} className="flex h-full items-start gap-4 rounded-xl border border-slate-200 p-5 transition-colors hover:border-blue-600 hover:bg-blue-50/50">
+                  <ToolIcon href={job.href} />
+                  <span>
+                    <span className="block text-lg font-semibold leading-snug text-slate-950">{job.title}</span>
+                    <span className="mt-1 block leading-relaxed text-slate-600">{job.detail}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="tools" className="mx-auto max-w-6xl scroll-mt-16 px-5 py-14 sm:px-6 sm:py-20">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">All tools</h2>
+          <div className="mt-8 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {groups.map((group) => (
+              <div key={group.name}>
+                <h3 className="border-b border-slate-200 pb-3 font-semibold text-slate-950">{group.name}</h3>
+                <ul className="mt-2">
+                  {group.items.map((tool) => (
+                    <li key={tool.href}>
+                      <Link href={tool.href} className="-mx-2 flex items-center gap-3.5 rounded-lg px-2 py-2.5 transition-colors hover:bg-slate-100">
+                        <ToolIcon href={tool.href} />
+                        <span>
+                          <span className="block font-semibold text-slate-900">{tool.name}</span>
+                          <span className="block text-sm text-slate-600">{shortDescriptions[tool.href] ?? tool.description}</span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-slate-950 text-white">
+          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:py-16">
+            <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">Your files are not uploaded to us</h2>
+            <div className="space-y-4 text-lg leading-relaxed text-slate-300">
+              <p>The tools run inside your browser, on your own phone or computer. Your documents and photos are processed there, and the finished file is saved straight to your device.</p>
+              <p>
+                There is no account to create and nothing to pay.{" "}
+                <Link href="/privacy" className="font-medium text-white underline underline-offset-4">Read the privacy policy</Link>
+              </p>
             </div>
           </div>
         </section>
 
-        <section className="px-6 pb-6 pt-2">
-          <div className="mx-auto max-w-7xl">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-sm font-extrabold uppercase tracking-wider text-blue-600">Your Toolkit</p>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-950">Everything you need</h2>
-                <p className="mt-1.5 text-sm text-zinc-500">Simple tools for assignments, applications and everyday document preparation.</p>
-              </div>
-              <div className="sm:text-right">
-                <p className="text-sm font-bold text-blue-600">🎁 All current tools are completely free</p>
-                <p className="mt-1 text-xs text-zinc-500">No sign up. No limits. No hidden charges.</p>
-              </div>
+        <footer className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
+          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <div>
+              <Link href="/" className="text-xl font-bold tracking-tight text-slate-950">Make<span className="text-blue-600">Udocs</span></Link>
+              <p className="mt-2 text-sm text-slate-600">Document and photo tools for students and everyone else.</p>
             </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {tools.map((tool) => <ToolCard key={tool.href} {...tool} />)}
-            </div>
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-700">
+              <Link href="/tools" className="hover:text-blue-700">All tools</Link>
+              <Link href="/about" className="hover:text-blue-700">About</Link>
+              <Link href="/contact" className="hover:text-blue-700">Contact</Link>
+              <Link href="/report-issue" className="hover:text-blue-700">Report an issue</Link>
+              <Link href="/privacy" className="hover:text-blue-700">Privacy</Link>
+              <Link href="/terms" className="hover:text-blue-700">Terms</Link>
+              <a href="mailto:support@makeudocs.com" className="hover:text-blue-700">support@makeudocs.com</a>
+            </nav>
           </div>
-        </section>
-
-        <section className="px-6 pb-5 pt-2">
-          <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl border border-zinc-200 bg-blue-50/40 md:grid-cols-3">
-            <BenefitCard icon="🛡️" title="Your files stay in your browser" description="MakeUdocs works locally in your browser. Your files never leave your device." color="text-blue-600" />
-            <BenefitCard icon="⚡" title="Fast & Easy" description="No uploading, no waiting. Get results instantly." color="text-emerald-600" bordered />
-            <BenefitCard icon="🎓" title="Built for Students" description="Perfect for assignments, applications, forms and everyday document needs." color="text-purple-600" />
-          </div>
-        </section>
-
-        <footer className="border-t border-zinc-100 bg-white px-6 pb-6 pt-8">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
-                <Link href="/" className="text-2xl font-extrabold tracking-tight text-zinc-950">Make<span className="text-blue-600">Udocs</span></Link>
-                <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-500">Simple document and photo tools for students and everyday document preparation.</p>
-              </div>
-              <div>
-                <h3 className="text-sm font-extrabold text-zinc-950">Tools</h3>
-                <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm text-zinc-500">
-                  {tools.map((tool) => <Link key={tool.href} href={tool.href} className="transition hover:text-blue-600">{tool.title}</Link>)}
-                </div>
-              </div>
-              <div>
-                <h3 className="text-sm font-extrabold text-zinc-950">Support</h3>
-                <div className="mt-3 flex flex-col items-start gap-2 text-sm text-zinc-500">
-                  <Link href="/about" className="transition hover:text-blue-600">About MakeUdocs</Link>
-                  <Link href="/contact" className="transition hover:text-blue-600">Contact Us</Link>
-                  <Link href="/report-issue" className="transition hover:text-blue-600">Report an Issue</Link>
-                  <a href="mailto:support@makeudocs.com" className="transition hover:text-blue-600">support@makeudocs.com</a>
-                </div>
-              </div>
-              <div>
-                <h3 className="text-sm font-extrabold text-zinc-950">Legal</h3>
-                <div className="mt-3 flex flex-col items-start gap-2 text-sm text-zinc-500">
-                  <Link href="/privacy" className="transition hover:text-blue-600">Privacy Policy</Link>
-                  <Link href="/terms" className="transition hover:text-blue-600">Terms of Use</Link>
-                </div>
-              </div>
-            </div>
-            <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-zinc-100 pt-5 text-xs text-zinc-400 sm:flex-row">
-              <p>Made with <span className="text-blue-600">♥</span> for students and professionals everywhere.</p>
-              <div className="flex flex-wrap items-center justify-center gap-3"><a href="https://makeudocs.com" className="font-semibold text-zinc-500 transition hover:text-blue-600">makeudocs.com</a><span className="text-zinc-300">|</span><p>© 2026 MakeUdocs. All rights reserved.</p></div>
-            </div>
-          </div>
+          <p className="mt-8 border-t border-slate-200 pt-6 text-sm text-slate-500">© {new Date().getFullYear()} MakeUdocs</p>
         </footer>
       </main>
     </>
   );
-}
-
-function TrustCard({ icon, title, description, color }: { icon: string; title: string; description: string; color: string }) {
-  return <div className="rounded-2xl border border-zinc-200 bg-white px-5 py-3.5 text-left shadow-sm"><div className="flex items-center gap-3"><span className={`text-xl ${color}`} aria-hidden="true">{icon}</span><div><p className="text-sm font-extrabold text-zinc-900">{title}</p><p className="mt-0.5 text-xs text-zinc-500">{description}</p></div></div></div>;
-}
-
-function ToolCard({ icon, title, description, href, iconBg, featured }: { icon: string; title: string; description: string; href: string; iconBg: string; featured?: boolean }) {
-  return <Link href={href} className={`group flex min-h-[194px] flex-col rounded-2xl border p-4 transition duration-200 hover:-translate-y-1 hover:shadow-lg ${featured ? "border-blue-300 bg-blue-50/70" : "border-zinc-200 bg-white hover:border-blue-200"}`}>
-    <div className="flex items-start justify-between"><div className={`flex h-11 w-11 items-center justify-center rounded-xl text-xl ${iconBg}`}>{icon}</div>{featured && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[10px] font-extrabold text-blue-600">Popular</span>}</div>
-    <div className="mt-4"><h3 className="text-sm font-extrabold leading-5 text-zinc-950">{title}</h3><p className="mt-1.5 text-xs leading-5 text-zinc-500">{description}</p></div>
-    <p className="mt-auto pt-5 text-xs font-extrabold text-blue-600">Open tool<span className="ml-1 transition-transform group-hover:inline-block group-hover:translate-x-1">→</span></p>
-  </Link>;
-}
-
-function BenefitCard({ icon, title, description, color, bordered }: { icon: string; title: string; description: string; color: string; bordered?: boolean }) {
-  return <div className={`flex items-start gap-4 p-5 ${bordered ? "border-y border-zinc-200 md:border-x md:border-y-0" : ""}`}><div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-xl shadow-sm ${color}`}>{icon}</div><div><h3 className={`text-sm font-extrabold ${color}`}>{title}</h3><p className="mt-1 text-xs leading-5 text-zinc-500">{description}</p></div></div>;
 }
