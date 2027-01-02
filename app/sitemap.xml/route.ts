@@ -3,14 +3,21 @@ import { availableTools } from "../data/tools";
 const baseUrl = "https://makeudocs.com";
 
 // Tool pages come from the registry, so new tools are listed automatically.
-const routes = ["", "/tools", ...availableTools.map((tool) => tool.href), "/about", "/contact"];
+const routes: { path: string; updated?: string }[] = [
+  { path: "" },
+  { path: "/tools" },
+  ...availableTools.map((tool) => ({ path: tool.href, updated: tool.updated })),
+  { path: "/about" },
+  { path: "/contact" },
+];
 
 export function GET() {
   const urls = routes
     .map(
-      (route) => `
+      ({ path, updated }) => `
   <url>
-    <loc>${baseUrl}${route}</loc>
+    <loc>${baseUrl}${path}</loc>${updated ? `
+    <lastmod>${updated}</lastmod>` : ""}
   </url>`
     )
     .join("");
