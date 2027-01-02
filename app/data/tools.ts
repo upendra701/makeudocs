@@ -26,7 +26,7 @@ export const tools: Tool[] = [
   { name: "JPG to PNG", description: "Convert JPG images to PNG format with optional background removal and manual erase/restore tools.", href: "/jpg-to-png", keywords: "jpeg remove background transparent convert", category: "Image Tools", status: "available" },
   { name: "PNG to JPG", description: "Convert PNG images to JPG with background color and quality controls.", href: "/png-to-jpg", keywords: "jpeg convert", category: "Image Tools", status: "available" },
   { name: "Image Compressor", description: "Reduce image file size, resize images, and choose JPG, WebP, or PNG output.", href: "/compress-image", keywords: "reduce shrink smaller size kb photo jpg png resize", category: "Image Tools", status: "available" },
-  { name: "OCR", description: "Extract editable text from images and scanned documents in your browser.", href: "/ocr", keywords: "image to text scan read extract copy", category: "AI Tools", status: "available" },
+  { name: "OCR", description: "Extract editable text from images and scanned documents in your browser.", href: "/ocr", keywords: "image to text scan read extract copy telugu hindi", category: "AI Tools", status: "available", updated: "2027-01-02" },
   { name: "PDF to PowerPoint", description: "Convert PDF content into presentation slides.", href: "/pdf-to-ppt", keywords: "pptx slides presentation", category: "Convert", status: "available" },
   { name: "Chat with PDF", description: "Ask questions and get answers from your documents.", href: "/chat-pdf", category: "AI Tools", status: "coming-soon" },
   { name: "AI PDF Summarizer", description: "Create clear summaries from long documents.", href: "/ai-pdf-summarizer", category: "AI Tools", status: "coming-soon" },

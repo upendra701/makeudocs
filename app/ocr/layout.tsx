@@ -17,7 +17,8 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         <ToolSeoContent
           intro="OCR (optical character recognition) reads the words in a photo or scanned image and turns them into text you can copy and edit. Use it for printed notes, letters, notices or screenshots so that you do not have to type them again."
           benefits={[
-            "Read text in English, Hindi or Telugu.",
+            "Read English, Telugu and English, or Hindi and English together.",
+            "Cards and pages in photos are found, straightened and cleaned up first.",
             "Edit the result on the page before you save it.",
             "Copy the text or download it as a TXT file.",
             "See a confidence score for the result.",
