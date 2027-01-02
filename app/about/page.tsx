@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteStructuredData } from "../components/SiteStructuredData";
+import { ToolIcon } from "../components/ToolIcon";
 import { shareImage } from "../lib/toolMetadata";
 
 export const metadata: Metadata = {
@@ -22,136 +23,123 @@ export const metadata: Metadata = {
   },
 };
 
+const popularTools = [
+  { href: "/image-to-pdf", name: "Image to PDF" },
+  { href: "/compress-pdf", name: "Compress PDF" },
+  { href: "/passport-photo", name: "Passport Photo Maker" },
+  { href: "/ocr", name: "Image to Text (OCR)" },
+];
+
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-zinc-50 text-zinc-900">
+    <>
       <SiteStructuredData />
-      <header className="border-b border-zinc-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <Link href="/" className="text-2xl font-extrabold tracking-tight">
-            Make<span className="text-blue-600">Udocs</span>
-          </Link>
-          <Link
-            href="/"
-            className="rounded-xl border border-zinc-200 px-4 py-2 text-sm font-semibold text-zinc-700 hover:border-blue-300 hover:text-blue-600"
-          >
-            Back to Home
-          </Link>
-        </div>
-      </header>
-
-      <section className="px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-sm font-bold uppercase tracking-wider text-blue-600">
-            About MakeUdocs
-          </p>
-
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl">
-            Simple tools for everyday documents.
-          </h1>
-
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-zinc-600">
-            MakeUdocs is a collection of simple document and photo tools
-            designed to make everyday file preparation easier.
-          </p>
-
-          <div className="mt-10 grid gap-5 sm:grid-cols-3">
-            <InfoCard icon="⚡" title="Simple" text="Choose a tool, make your changes and download your result." />
-            <InfoCard icon="🎓" title="Useful" text="Built with assignments, applications and everyday document tasks in mind." />
-            <InfoCard icon="🔒" title="Privacy-minded" text="Our browser-based tools are designed to process files locally whenever possible." />
+      <main className="bg-white text-slate-900">
+        <section className="bg-blue-50">
+          <div className="mx-auto max-w-4xl px-5 pb-28 pt-12 sm:px-6 sm:pb-36 sm:pt-20">
+            <h1 className="max-w-2xl text-[2.5rem] font-bold leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-[3.35rem]">
+              Document work should be <span className="text-blue-600">simple.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-700">
+              MakeUdocs is a set of free tools for everyday document jobs: making a PDF from photos, shrinking a file,
+              preparing a passport photo or copying text from a picture. The tools run in your browser, and there is no
+              account to create.
+            </p>
           </div>
+        </section>
 
-          <section id="developer" className="mt-10 flex scroll-mt-24 flex-col gap-6 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm sm:flex-row sm:items-center sm:gap-8">
-            <Image
-              src="/kumili-upendra.jpg"
-              alt="Kumili Upendra, developer of MakeUdocs"
-              width={640}
-              height={640}
-              unoptimized
-              className="h-36 w-36 shrink-0 rounded-2xl object-cover"
-            />
-            <div>
-              <h2 className="text-2xl font-bold text-zinc-950">Who developed MakeUdocs?</h2>
-              <p className="mt-3 leading-7 text-zinc-600">
-                MakeUdocs was designed and developed by{" "}
-                <strong className="font-semibold text-zinc-950">Kumili Upendra</strong>, an Electronics and
-                Communication Engineering (ECE) graduate from Sarabhavaram.
+        <div className="mx-auto max-w-4xl px-5 sm:px-6">
+          <section
+            id="developer"
+            aria-labelledby="developer-heading"
+            className="-mt-16 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 sm:-mt-20 sm:p-10"
+          >
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+              <Image
+                src="/kumili-upendra.jpg"
+                alt="Kumili Upendra, developer of MakeUdocs"
+                width={640}
+                height={640}
+                unoptimized
+                className="h-32 w-32 shrink-0 rounded-2xl object-cover sm:h-40 sm:w-40"
+              />
+              <div>
+                <h2 id="developer-heading" className="text-[1.75rem] font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+                  Hi, I&rsquo;m Kumili Upendra. I developed MakeUdocs.
+                </h2>
+                <p className="mt-3 leading-relaxed text-slate-600">
+                  Electronics and Communication Engineering (ECE) graduate from Sarabhavaram
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 max-w-[65ch] space-y-5 text-[1.0625rem] leading-relaxed text-slate-700">
+              <p>
+                Students and job applicants are often asked for files in a very particular form: one PDF instead of ten
+                photos, a smaller file, or a passport photo in the right size. These are small jobs, but they can take a
+                lot of time when you don&rsquo;t have the right tool.
+              </p>
+              <p>
+                I built MakeUdocs to put those tools in one place. I wanted them to be free, easy to use on a phone, and
+                clear enough that nobody needs instructions.
+              </p>
+              <p>
+                Privacy matters to me too. Your documents and photos are processed on your own device, not uploaded to
+                MakeUdocs.
+              </p>
+              <p>
+                I designed and developed the site myself, and I&rsquo;m still improving it. If something doesn&rsquo;t
+                work, or you need a tool that isn&rsquo;t here, please{" "}
+                <Link href="/contact" className="font-medium text-blue-700 underline underline-offset-4 hover:text-blue-800">tell me</Link>.
               </p>
             </div>
+
+            <p className="mt-8 border-t border-slate-200 pt-6">
+              <span className="block text-lg font-semibold text-slate-950">Kumili Upendra</span>
+              <span className="block text-slate-600">Developer of MakeUdocs</span>
+            </p>
           </section>
 
-          <div className="mt-10 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm">
-            <h2 className="text-2xl font-bold text-zinc-950">Our tools</h2>
-            <p className="mt-3 leading-7 text-zinc-600">
-              MakeUdocs currently provides tools for converting images and
-              Word documents to PDF, converting PDF pages to images,
-              compressing PDFs, merging PDFs, and creating passport-style
-              photos.
-            </p>
+          <div className="grid gap-10 py-14 sm:grid-cols-2 sm:gap-12 sm:py-20">
+            <section>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-950">Who developed MakeUdocs?</h2>
+              <p className="mt-3 leading-relaxed text-slate-700">
+                MakeUdocs was designed and developed by{" "}
+                <strong className="font-semibold text-slate-950">Kumili Upendra</strong>. It is an independent project,
+                not a large company.
+              </p>
+            </section>
+            <section>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-950">What MakeUdocs is for</h2>
+              <p className="mt-3 leading-relaxed text-slate-700">
+                Helping anyone get a document ready to submit, without paying or installing anything.
+              </p>
+            </section>
+          </div>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              {[
-                ["/image-to-pdf", "Image to PDF"],
-                ["/word-to-pdf", "Word to PDF"],
-                ["/pdf-to-images", "PDF to Images"],
-                ["/compress-pdf", "Compress PDF"],
-                ["/merge-pdf", "Merge PDF"],
-                ["/passport-photo", "Passport Photo Maker"],
-              ].map(([href, label]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-100"
-                >
-                  {label}
-                </Link>
+          <section className="border-t border-slate-200 pb-16 pt-12 sm:pb-20">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Try a tool</h2>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+              {popularTools.map((tool) => (
+                <li key={tool.href}>
+                  <Link href={tool.href} className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 font-semibold text-slate-950 transition-colors hover:border-blue-600 hover:bg-blue-50/50">
+                    <ToolIcon href={tool.href} />
+                    {tool.name}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div className="mt-8 rounded-3xl border border-blue-100 bg-blue-50 p-7">
-            <h2 className="text-xl font-bold text-zinc-950">
-              Need help?
-            </h2>
-            <p className="mt-2 leading-7 text-zinc-600">
-              If something isn't working as expected, contact us or report
-              the issue so we can investigate it.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href="/contact"
-                className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700"
-              >
-                Contact Us
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/tools" className="flex min-h-12 items-center rounded-xl bg-blue-600 px-6 font-semibold text-white transition-colors hover:bg-blue-700">
+                See all tools
               </Link>
-              <Link
-                href="/report-issue"
-                className="rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-bold text-zinc-800 hover:border-blue-300"
-              >
-                Report an Issue
+              <Link href="/report-issue" className="flex min-h-12 items-center rounded-xl border border-slate-300 px-6 font-semibold text-slate-800 transition-colors hover:border-blue-600">
+                Report an issue
               </Link>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
-    </main>
-  );
-}
-
-function InfoCard({
-  icon,
-  title,
-  text,
-}: {
-  icon: string;
-  title: string;
-  text: string;
-}) {
-  return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
-      <div className="text-2xl">{icon}</div>
-      <h2 className="mt-4 font-bold text-zinc-950">{title}</h2>
-      <p className="mt-2 text-sm leading-6 text-zinc-500">{text}</p>
-    </div>
+      </main>
+    </>
   );
 }
