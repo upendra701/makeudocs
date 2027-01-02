@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ToolIcon } from "../components/ToolIcon";
 import { availableTools, comingSoonTools, type ToolCategory } from "../data/tools";
 
 export const metadata: Metadata = {
@@ -25,22 +26,6 @@ const categoryDescriptions: Record<ToolCategory, string> = {
   "AI Tools": "Read text from images today, with more document features on the way.",
   "Business Tools": "Simple document generators for everyday business work.",
 };
-
-const categoryIcons: Record<ToolCategory, string> = {
-  "PDF Tools": "▣",
-  Convert: "↔",
-  "Image Tools": "▧",
-  "AI Tools": "✦",
-  "Business Tools": "▤",
-};
-
-function ToolIcon({ category }: { category: ToolCategory }) {
-  return (
-    <span className="tools-icon" aria-hidden="true">
-      {categoryIcons[category]}
-    </span>
-  );
-}
 
 export default function ToolsPage() {
   return (
@@ -86,7 +71,6 @@ export default function ToolsPage() {
                 <section key={category} id={id} className="tools-category-section" aria-labelledby={`${id}-heading`}>
                   <div className="tools-section-heading">
                     <div className="flex items-start gap-3">
-                      <ToolIcon category={category} />
                       <div>
                         <p className="tools-kicker">{liveTools.length ? "Ready to use" : "Coming next"}</p>
                         <h2 id={`${id}-heading`}>{category}</h2>
@@ -101,7 +85,8 @@ export default function ToolsPage() {
                       {liveTools.map((tool) => (
                         <Link key={tool.href} href={tool.href} className="tools-feature-card">
                           <div>
-                            <h3>{tool.name}</h3>
+                            <ToolIcon href={tool.href} />
+                            <h3 className="mt-3">{tool.name}</h3>
                             <p className="tools-card-description">{tool.description}</p>
                           </div>
                           <div className="tools-card-footer"><span>Open tool</span><span aria-hidden="true">→</span></div>

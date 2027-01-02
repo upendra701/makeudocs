@@ -2,42 +2,138 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { tools } from "../data/tools";
+import { menuGroups, tools } from "../data/tools";
+import { ToolIcon } from "./ToolIcon";
 
-const menuItems = ["PDF Tools", "Convert", "Image Tools", "AI Tools", "Business Tools"] as const;
-type MenuItem = (typeof menuItems)[number];
-const iconByCategory: Record<MenuItem, string> = { "PDF Tools": "▣", Convert: "↔", "Image Tools": "▧", "AI Tools": "✦", "Business Tools": "▤" };
-const sectionLabels: Record<MenuItem, string[]> = { "PDF Tools": ["Edit & Annotate", "Organize", "Optimize & Secure"], Convert: ["From PDF", "To PDF", "Image & Format"], "Image Tools": ["Photo & Documents", "Image Conversion", "Optimization"], "AI Tools": ["Understand Documents", "Create & Analyze", "Automation"], "Business Tools": ["Business Documents", "Generators", "Coming Next"] };
-const sectionAssignments: Record<MenuItem, Record<string, string[]>> = {
-  "PDF Tools": { "Edit & Annotate": ["Edit PDF"], Organize: ["Merge PDF", "Split PDF", "Rotate PDF"], "Optimize & Secure": ["Compress PDF"] },
-  Convert: { "From PDF": ["PDF to Word", "PDF to Excel", "PDF to PowerPoint", "PDF to Images"], "To PDF": ["Word to PDF", "Image to PDF"], "Image & Format": ["JPG to PNG", "PNG to JPG"] },
-  "Image Tools": { "Photo & Documents": ["Passport Photo Maker"], "Image Conversion": ["JPG to PNG", "PNG to JPG"], Optimization: ["Image Compressor"] },
-  "AI Tools": { "Understand Documents": ["OCR", "Chat with PDF"], "Create & Analyze": ["AI PDF Summarizer"], Automation: [] },
-  "Business Tools": { "Business Documents": ["Invoice Generator", "Quotation Generator"], Generators: [], "Coming Next": [] },
-};
+type MenuName = keyof typeof menuGroups;
+
+const menus = (Object.keys(menuGroups) as MenuName[]).map((name) => ({
+  name,
+  items: menuGroups[name].flatMap((toolName) => tools.find((tool) => tool.name === toolName) ?? []),
+}));
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
+    >
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  );
+}
 
 export function Header() {
-  const [openMenu, setOpenMenu] = useState<MenuItem | null>(null);
+  const [openMenu, setOpenMenu] = useState<MenuName | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { const handler = (event: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(event.target as Node)) setOpenMenu(null); }; document.addEventListener("mousedown", handler); return () => document.removeEventListener("mousedown", handler); }, []);
-  const getTool = (name: string) => tools.find((tool) => tool.name === name);
+  const headerRef = useRef<HTMLElement>(null);
+
+  const closeAll = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  };
+
+  useEffect(() => {
+    const handlePointer = (event: MouseEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeAll();
+    };
+
+    document.addEventListener("mousedown", handlePointer);
+    document.addEventListener("keydown", handleKey);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointer);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/95 shadow-[0_1px_0_rgba(255,255,255,0.8),0_8px_30px_rgba(15,23,42,0.05)] backdrop-blur-xl">
-      <div ref={menuRef} className="mx-auto max-w-7xl px-4 sm:px-6"><div className="flex h-[76px] items-center justify-between gap-4">
-        <Link href="/" onClick={() => { setOpenMenu(null); setMobileOpen(false); }} className="shrink-0 text-[25px] font-extrabold tracking-tight text-zinc-950 transition hover:opacity-90 sm:text-[28px]">Make<span className="text-blue-600">Udocs</span></Link>
-        <nav className="hidden items-center whitespace-nowrap lg:flex xl:gap-1" aria-label="Main navigation">
-          <Link href="/tools" className="group rounded-xl px-3 py-2.5 text-sm font-bold text-zinc-700 transition duration-200 hover:-translate-y-0.5 hover:bg-zinc-100 hover:text-blue-600">All Tools<span className="ml-1 inline-block text-blue-500 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">→</span></Link>
-          {menuItems.map((category) => <div key={category}><button type="button" aria-expanded={openMenu === category} aria-haspopup="true" onClick={() => setOpenMenu(openMenu === category ? null : category)} className={`group inline-flex items-center rounded-xl px-3 py-2.5 text-sm font-bold transition duration-200 hover:-translate-y-0.5 ${openMenu === category ? "bg-blue-600 text-white shadow-[0_6px_18px_rgba(37,99,235,0.22)]" : "text-zinc-700 hover:bg-blue-50 hover:text-blue-600"}`}>{category}<span className={`ml-1.5 text-[11px] transition-transform duration-200 ${openMenu === category ? "rotate-180" : ""}`}>⌄</span></button>
-            {openMenu === category && <div className="absolute left-1/2 top-[72px] w-[min(980px,calc(100vw-32px))] -translate-x-1/2 overflow-hidden rounded-[22px] border border-zinc-200/90 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.16)]"><div className="flex items-center justify-between border-b border-zinc-100 bg-gradient-to-r from-blue-50/80 via-white to-white px-6 py-4"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-base font-bold text-blue-600 shadow-sm ring-1 ring-blue-100">{iconByCategory[category]}</span><div><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">MakeUdocs</p><h2 className="mt-0.5 text-lg font-extrabold text-zinc-950">{category}</h2></div></div><Link href="/tools" onClick={() => setOpenMenu(null)} className="group inline-flex items-center rounded-xl bg-white px-3.5 py-2.5 text-xs font-extrabold text-blue-600 shadow-sm ring-1 ring-zinc-200 transition hover:-translate-y-0.5 hover:bg-blue-600 hover:text-white hover:shadow-md">View all tools <span className="ml-1.5 transition-transform group-hover:translate-x-0.5">→</span></Link></div><div className="grid grid-cols-3 divide-x divide-zinc-100 px-2 py-5">{sectionLabels[category].map((section) => <div key={section} className="px-4 first:pl-4 last:pr-4"><p className="mb-2.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-zinc-400">{section}</p><div className="space-y-1">{sectionAssignments[category][section].map((name) => { const tool = getTool(name); if (!tool) return null; const available = tool.status === "available"; return available ? <Link key={tool.name} href={tool.href} onClick={() => setOpenMenu(null)} className="group flex items-center gap-3 rounded-xl p-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-50"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-xs font-bold text-zinc-500 transition group-hover:bg-white group-hover:text-blue-600 group-hover:shadow-sm">{iconByCategory[category]}</span><span className="min-w-0"><span className="block text-sm font-extrabold text-zinc-800 group-hover:text-blue-600">{tool.name}</span><span className="mt-0.5 block truncate text-[11px] text-zinc-400">{tool.description}</span></span><span className="ml-auto text-sm text-blue-500 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100">→</span></Link> : <div key={tool.name} className="flex items-center gap-3 rounded-xl p-2.5 opacity-60"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-xs font-bold text-zinc-500">{iconByCategory[category]}</span><span className="min-w-0"><span className="block text-sm font-extrabold text-zinc-700">{tool.name}</span><span className="mt-0.5 block text-[11px] text-zinc-400">Coming soon</span></span></div>; })}</div></div>)}</div><div className="border-t border-zinc-100 bg-zinc-50/70 px-6 py-3 text-center text-[11px] font-medium text-zinc-500">More tools are being added to MakeUdocs — always free to use.</div></div>}
-          </div>)}
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6">
+        <Link href="/" onClick={closeAll} className="text-2xl font-bold tracking-tight text-slate-950">
+          Make<span className="text-blue-600">Udocs</span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          {menus.map(({ name, items }, index) => {
+            const isOpen = openMenu === name;
+
+            return (
+              <div key={name} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenMenu(isOpen ? null : name)}
+                  className={`flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${isOpen ? "bg-slate-100 text-slate-950" : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"}`}
+                >
+                  {name}
+                  <Chevron open={isOpen} />
+                </button>
+
+                {isOpen && (
+                  <ul className={`absolute top-full mt-2 w-72 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10 ${index === menus.length - 1 ? "right-0" : "left-0"}`}>
+                    {items.map((tool) => (
+                      <li key={tool.href}>
+                        <Link href={tool.href} onClick={closeAll} className="flex items-center gap-3 rounded-lg px-2.5 py-2 text-[15px] font-medium text-slate-800 hover:bg-slate-100">
+                          <ToolIcon href={tool.href} size="sm" />
+                          {tool.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+          <Link href="/tools" onClick={closeAll} className="rounded-lg px-3 py-2 text-[15px] font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950">
+            All tools
+          </Link>
         </nav>
-        <div className="hidden shrink-0 items-center gap-2.5 whitespace-nowrap sm:flex lg:hidden xl:flex"><span className="hidden rounded-full 2xl:inline border border-emerald-100 bg-emerald-50 px-3.5 py-2 text-xs font-extrabold text-emerald-700 shadow-sm">✓ 100% Free</span><Link href="/tools" className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_24px_rgba(37,99,235,0.25)] ring-1 ring-blue-500/20 transition duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 hover:shadow-[0_12px_30px_rgba(37,99,235,0.32)] active:translate-y-0">Explore Tools<span className="transition-transform duration-200 group-hover:translate-x-1">→</span></Link></div>
-        <button type="button" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={() => { setMobileOpen(!mobileOpen); setOpenMenu(null); }} className="rounded-xl border border-zinc-200 bg-white p-2.5 text-zinc-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 lg:hidden"><span className="block text-lg leading-none">{mobileOpen ? "×" : "☰"}</span></button>
+
+        <button
+          type="button"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-slate-800 hover:bg-slate-100 md:hidden"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-6 w-6">
+            <path d={mobileOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} />
+          </svg>
+        </button>
       </div>
-      {mobileOpen && <div className="border-t border-zinc-100 pb-5 pt-3 lg:hidden"><Link href="/tools" onClick={() => setMobileOpen(false)} className="group flex items-center justify-between rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(37,99,235,0.2)]"><span>All Tools</span><span className="transition-transform group-hover:translate-x-1">→</span></Link><div className="mt-2 grid gap-2 sm:grid-cols-2">{menuItems.map((category)=><details key={category} className="group rounded-xl border border-zinc-200 bg-white shadow-sm"><summary className="cursor-pointer list-none px-3 py-3 text-sm font-extrabold text-zinc-800 transition hover:bg-zinc-50"><span className="mr-2 text-blue-600">{iconByCategory[category]}</span>{category}<span className="float-right text-zinc-400 transition group-open:rotate-180">⌄</span></summary><div className="border-t border-zinc-100 px-3 pb-3 pt-2">{sectionLabels[category].flatMap((section)=>sectionAssignments[category][section]).map((name)=>{const tool=getTool(name);if(!tool)return null;return tool.status==="available"?<Link key={tool.name} href={tool.href} onClick={()=>setMobileOpen(false)} className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-zinc-600 transition hover:bg-blue-50 hover:text-blue-600"><span>{tool.name}</span><span className="text-blue-500 transition-transform group-hover:translate-x-1">→</span></Link>:<div key={tool.name} className="flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-zinc-400"><span>{tool.name}</span><span className="text-[10px] font-bold">SOON</span></div>})}</div></details>)}</div></div>}
-      </div>
+
+      {mobileOpen && (
+        <nav aria-label="Main navigation" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-slate-200 px-5 pb-8 pt-2 md:hidden">
+          {menus.map(({ name, items }) => (
+            <div key={name} className="mt-4">
+              <p className="text-sm font-semibold text-slate-500">{name}</p>
+              <ul className="mt-1">
+                {items.map((tool) => (
+                  <li key={tool.href}>
+                    <Link href={tool.href} onClick={closeAll} className="flex min-h-12 items-center gap-3 font-medium text-slate-900">
+                      <ToolIcon href={tool.href} size="sm" />
+                      {tool.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <Link href="/tools" onClick={closeAll} className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-blue-600 font-semibold text-white">
+            All tools
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }

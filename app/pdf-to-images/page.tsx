@@ -362,7 +362,7 @@ export default function PdfToImagesPage() {
         {/* Header */}
         <div className="text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">
-            MakeUdoc
+            MakeUdocs
           </p>
 
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-zinc-900">
